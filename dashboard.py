@@ -35,6 +35,7 @@ import platform
 _MACHINE = {"Darwin": "mac", "Linux": "linux"}.get(
     platform.system(), platform.system().lower())
 import csv
+import json
 import math
 import os
 import re
@@ -47,6 +48,8 @@ import tty
 import unicodedata
 from collections import Counter, OrderedDict, deque
 from datetime import datetime, timedelta
+
+import deepdive
 
 # ── palette (256-colour) ──────────────────────────────────────────────────────
 # Colourblind-safe + theme-agnostic. Categorical status hues are blue / orange /
@@ -184,9 +187,55 @@ def theme_key_action(tok: str) -> bool:
         toggle_panels()
     elif tok.startswith("theme:"):
         apply_theme(tok.split(":", 1)[1])
+        _save_theme()
     else:
         return False
     return True
+
+
+_SETTINGS = os.path.expanduser("~/.config/autopush-dashboard.json")
+
+
+def saved_theme() -> str:
+    """The theme last picked with a key or command, else the default."""
+    try:
+        with open(_SETTINGS) as f:
+            name = json.load(f).get("theme")
+    except (OSError, ValueError, AttributeError):
+        return DEFAULT_THEME
+    return name if name in THEME_CHOICES else DEFAULT_THEME
+
+
+def _save_theme():
+    try:
+        os.makedirs(os.path.dirname(_SETTINGS), exist_ok=True)
+        with open(_SETTINGS, "w") as f:
+            json.dump({"theme": _theme_key}, f)
+    except OSError:
+        pass
+
+
+def handle_keys(data: bytes, view, repos_view, focus: str, page: int):
+    """Route raw key input. Returns (home pane focus, whether q asked to quit)."""
+    for tok in deepdive.tokens(data):
+        typing = bool(deepdive.UI.mode)
+        if deepdive.handle(tok):
+            continue
+        if tok in ("q", "Q") and not typing:
+            return focus, True
+        raw = {"up": b"\x1b[A", "down": b"\x1b[B", "pageup": b"\x1b[5~",
+               "pagedown": b"\x1b[6~", "top": b"\x1b[H", "bottom": b"\x1b[F",
+               "tab": b"\t"}.get(tok, tok.encode() if len(tok) == 1 else b"")
+        for key in decode_keys(raw):
+            if theme_key_action(key):
+                continue
+            if key == "focus":
+                focus = "repos" if focus == "logs" else "logs"
+            elif focus == "repos":
+                apply_scroll_list(repos_view, key, page=page)
+            else:
+                apply_scroll(view, key, page=page)
+    return focus, False
 
 
 def theme_label() -> str:
@@ -345,6 +394,7 @@ class Stats:
     """One parsed snapshot of push_log.csv."""
 
     def __init__(self, rows: list[dict]):
+        self.rows    = rows
         self.total   = len(rows)
         self.status  = Counter((r.get("status") or "").strip() for r in rows)
         self.success = self.status.get("success", 0)
@@ -899,6 +949,10 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
     the left half, live logs on the right. Narrow ("half window") → logs only.
     Tab moves focus between the logs pane and the repos list.
     """
+    if deepdive.UI.view != "home":
+        return deepdive.render(stats, [_recolour(l) for l in logs], err, log_path,
+                               cols, rows, repos)
+
     height = max(3, rows)
     body_h = height - 2                      # title line + footer line
     lines: list[str] = []
@@ -960,7 +1014,7 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
     if desk and not scrolled:
         live = [seg("● live")]
     footer = ([seg("  q", _BOLD), seg(" quit   ", dim_col)] + live
-              + [seg("  1–7 theme · C color", dim_col), seg(f"  {hint}", dim_col)])
+              + [seg("  V deep dive · 1–7 theme · C color", dim_col), seg(f"  {hint}", dim_col)])
     lines.append(render(pad(_truncate(footer, cols), cols)))
 
     lines = lines[:height]
@@ -969,6 +1023,9 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
     # pad each line so stale characters from prior frames are wiped
     body = "\r\n".join(f"{_screen}{l.replace(_R, _R + _screen)}\x1b[K" for l in lines)
     return HOME + body + "\x1b[J" + _R
+
+
+deepdive.attach(sys.modules[__name__])
 
 
 def run(paths: list[str], log_path: str, interval: float, split_cols: int,
@@ -1037,17 +1094,10 @@ def run(paths: list[str], log_path: str, interval: float, split_cols: int,
                 r, _, _ = select.select([sys.stdin], [], [], interval)
                 if r:
                     data = os.read(sys.stdin.fileno(), 64)
-                    if b"q" in data or b"Q" in data or b"\x03" in data:   # q / Ctrl-C
+                    focus, quit_asked = handle_keys(data, view, repos_view, focus,
+                                                    max(1, rows - 4))
+                    if quit_asked or b"\x03" in data:                # q / Ctrl-C
                         break
-                    for tok in decode_keys(data):
-                        if theme_key_action(tok):
-                            continue
-                        if tok == "focus":
-                            focus = "repos" if focus == "logs" else "logs"
-                        elif focus == "repos":
-                            apply_scroll_list(repos_view, tok, page=max(1, rows - 4))
-                        else:
-                            apply_scroll(view, tok, page=max(1, rows - 4))
             else:
                 import time
                 time.sleep(interval)
@@ -1073,12 +1123,13 @@ def main() -> int:
     ap.add_argument("--split-cols", type=int, default=120,
                     help="min terminal width to show the dashboard beside the logs; "
                          "narrower than this shows logs only (default: 120)")
-    ap.add_argument("--theme", choices=THEME_CHOICES, default=DEFAULT_THEME,
-                    help="1–7 PULSE theme, or classic auto/dark/light (default: 6, CRT)")
+    ap.add_argument("--theme", choices=THEME_CHOICES, default=None,
+                    help="1–7 PULSE theme, or classic auto/dark/light "
+                         "(default: the last one picked, else 6, CRT)")
     ap.add_argument("--config", default="repos_config.csv",
                     help="watched-repos config for the repo list (default: ./repos_config.csv)")
     args = ap.parse_args()
-    apply_theme(args.theme)
+    apply_theme(args.theme or saved_theme())
     return run(args.log, args.watcher_log, max(0.2, args.interval), args.split_cols,
                args.config)
 

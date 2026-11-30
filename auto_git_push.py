@@ -444,6 +444,8 @@ class LiveUI:
         self._repos_view   = _dash.LogView() if _dash else None
         self._focus        = "logs"
         self._old_term     = None            # saved stdin tty state (for scroll keys)
+        if _dash:
+            _dash.deepdive.UI.in_flight = 0  # lets the deep dive show watcher health
 
     # -- logging bridge --------------------------------------------------------
     def handler(self) -> logging.Handler:
@@ -540,15 +542,10 @@ class LiveUI:
                     r, _, _ = select.select([sys.stdin], [], [], self.interval)
                     if r:
                         data = os.read(sys.stdin.fileno(), 64)
-                        for tok in _dash.decode_keys(data):
-                            if _dash.theme_key_action(tok):
-                                continue
-                            if tok == "focus":
-                                self._focus = "repos" if self._focus == "logs" else "logs"
-                            elif self._focus == "repos":
-                                _dash.apply_scroll_list(self._repos_view, tok, page=max(1, rows - 4))
-                            else:
-                                _dash.apply_scroll(self._view, tok, page=max(1, rows - 4))
+                        # q is ignored here: only Ctrl-C stops the watcher
+                        self._focus, _ = _dash.handle_keys(
+                            data, self._view, self._repos_view, self._focus,
+                            max(1, rows - 4))
                 except (OSError, ValueError):
                     self._stop.wait(self.interval)
             else:
@@ -1180,6 +1177,8 @@ class RepoEventHandler(FileSystemEventHandler):
         if not self._push_lock.acquire(blocking=False):
             log.debug(f"[{self.repo_name}] Push in progress, skipping {event.src_path}")
             return
+        if _dash:
+            _dash.deepdive.push_started()
         try:
             rel = os.path.relpath(event.src_path, self.local_path)
             log.info(f"[{self.repo_name}] {event_type.upper()}: {rel}")
@@ -1192,6 +1191,8 @@ class RepoEventHandler(FileSystemEventHandler):
             # it generated is coalesced instead of each launching another push.
             self._last_push = time.time()
             self._push_lock.release()
+            if _dash:
+                _dash.deepdive.push_finished()
 
     def on_created(self, e):  self._handle(e, "created")
     def on_modified(self, e): self._handle(e, "modified")
@@ -1372,14 +1373,14 @@ def main():
                         help="Min terminal width to show the dashboard beside the logs; "
                              "narrower shows logs only (default: 120)")
     parser.add_argument("--theme", choices=("1", "2", "3", "4", "5", "6", "7",
-                                            "auto", "dark", "light"), default="6",
+                                            "auto", "dark", "light"), default=None,
                         help="Dashboard theme: 1–7 PULSE themes (keys 1–7 switch live, "
                              "C toggles panel colors), or classic auto/dark/light "
-                             "(default: 6, CRT Terminal)")
+                             "(default: the last one picked, else 6)")
     args = parser.parse_args()
 
     if _dash is not None:
-        _dash.apply_theme(args.theme)     # PULSE theme or classic palette
+        _dash.apply_theme(args.theme or _dash.saved_theme())
 
     # Build the live UI first (if wanted + possible) so its buffering handler
     # captures the startup banner too. Inert on a non-TTY or if dashboard.py
