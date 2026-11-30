@@ -103,7 +103,7 @@ def log_strip(cols=64, size=21, short=False):
                 if short:
                     rm = d._REPO_RE.match(m.group(3))
                     repo, msg = (rm.group(1), rm.group(2)) if rm else ("", m.group(3))
-                    out.append(f"{d.GREY}{m.group(1)[11:16]}{d._R}  {repo[:14]:<14}  {msg}")
+                    out.append(f"{d.GREY}{m.group(1)[11:16]}{d._R}  {repo[:12]:<12}  {msg}")
                 else:
                     out.append(d._format_tail(m.group(1)[11:], m.group(2), m.group(3)))
         if len(out) > 400:
@@ -160,7 +160,7 @@ def rrect(canvas, box, fill, outline, alpha=1.0, r=16, width=2):
 
 # ── assets, built once ────────────────────────────────────────────────────────
 (HOME, HCW, HCH), (FAIL, FCW, FCH) = product_frames()
-STRIP, SCW, SCH = log_strip(46, 21, short=True)
+STRIP, SCW, SCH = log_strip(51, 21, short=True)
 FAINT_STRIP, _, FSCH = log_strip(150, 22)
 HOURS = hours()
 _rows = [r for r in csv.DictReader(open("push_log.csv", encoding="utf-8", errors="replace"))
@@ -211,8 +211,9 @@ def s2_reveal(c, t):                     # 3.0 – 7.2
     text(c, "live", (x1 - 80, y0 + 26 + 30 * (1 - kp)), me(24), MUTED, a * kp)
     inner = (x0 + 24, y0 + 70, x1 - 24, y1 - 24)
     shown = STRIP.crop((0, 0, min(STRIP.width, inner[2] - inner[0]), STRIP.height))
-    end = round((60 + (t - 3.0) * 5.0) * SCH)                     # new lines arrive at the bottom
-    view = shown.crop((0, max(0, end - (inner[3] - inner[1])), shown.width, end))
+    end = int(60 + (t - 3.0) * 5.0) * SCH                         # a line at a time, like a terminal
+    span = (inner[3] - inner[1]) // SCH * SCH
+    view = shown.crop((0, max(0, end - span), shown.width, end))
     blit(c, view, (inner[0], inner[3] - view.height), a * kp)
 
 
@@ -297,7 +298,7 @@ def s6_outro(c, t):                      # 19.2 – 22.8
     name, f = "GitHub AutoPush Analytics", av(96)
     wn = f.getlength(name)
     left = W / 2 - (wn + 64) / 2
-    text(c, "●", (left, 400), av(52), NOW, a, "lm")
+    text(c, "●", (left, 404), me(48), NOW, a, "lm")
     text(c, name, (left + 64, 400), f, INK, a, "lm", rise=12 * (1 - a))
     k2 = ease((t - 19.8) / 0.4)
     text(c, "This video got auto-pushed too.", (W / 2, 560), av(60, 7), MUTED, k2, "mm",
