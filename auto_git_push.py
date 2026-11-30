@@ -541,6 +541,8 @@ class LiveUI:
                     if r:
                         data = os.read(sys.stdin.fileno(), 64)
                         for tok in _dash.decode_keys(data):
+                            if _dash.theme_key_action(tok):
+                                continue
                             if tok == "focus":
                                 self._focus = "repos" if self._focus == "logs" else "logs"
                             elif self._focus == "repos":
@@ -1369,13 +1371,15 @@ def main():
     parser.add_argument("--split-cols", type=int, default=120,
                         help="Min terminal width to show the dashboard beside the logs; "
                              "narrower shows logs only (default: 120)")
-    parser.add_argument("--theme", choices=("auto", "dark", "light"), default="auto",
-                        help="Tune dashboard neutral tones for your terminal background "
-                             "(default: auto — reads on both)")
+    parser.add_argument("--theme", choices=("1", "2", "3", "4", "5", "6", "7",
+                                            "auto", "dark", "light"), default="6",
+                        help="Dashboard theme: 1–7 PULSE themes (keys 1–7 switch live, "
+                             "C toggles panel colors), or classic auto/dark/light "
+                             "(default: 6, CRT Terminal)")
     args = parser.parse_args()
 
     if _dash is not None:
-        _dash.apply_theme(args.theme)     # colourblind-safe palette; tune neutrals for bg
+        _dash.apply_theme(args.theme)     # PULSE theme or classic palette
 
     # Build the live UI first (if wanted + possible) so its buffering handler
     # captures the startup banner too. Inert on a non-TTY or if dashboard.py

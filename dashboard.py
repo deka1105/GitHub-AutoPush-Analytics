@@ -81,10 +81,135 @@ _THEMES = {   # background-sensitive neutrals; hues above stay fixed
 }
 
 
+# ── PULSE / Studio themes ─────────────────────────────────────────────────────
+# Palettes ported from pulse_studio_v6_colored_panels.py. Colour order:
+#   background panel ink muted accent blue gold border danger
+# followed by the border glyphs (┌ ┐ └ ┘ ─ │) and the bar fill / empty glyphs.
+_PULSE = {
+    "1": ("Neumorphism", "e8ecef f8fafb 2b3840 566571 925026 598896 bf9556 c9d2d7 ad4545", "╭╮╰╯─│", "●", "·"),
+    "2": ("Neo-Brutalism", "f2efe6 fff9d5 201d1c 635b57 ad2457 315ab5 bc8a13 2e2927 d32530", "┏┓┗┛━┃", "■", "□"),
+    "3": ("Skeuomorphic Hardware", "242523 d5cfbe 292a29 514a42 894117 537866 8f783c 877966 9b3129", "╔╗╚╝═║", "▣", "▫"),
+    "4": ("Retro OS", "165e69 e0e3df 252f34 5a6366 2b579d 177d87 9d653b 7d8583 b13134", "┌┐└┘─│", "▉", "▁"),
+    "5": ("Bauhaus", "f1ede4 fffbf0 2d2822 5f564b a32c23 3157ad b18e24 b4a9a0 bd4337", "┌┐└┘─│", "■", "·"),
+    "6": ("CRT Terminal", "020b05 07170b bedfc4 83ad8c 72e89b 45a96b 9cc6a6 2a593c e7ab6e", "┌┐└┘─│", "█", "░"),
+    "7": ("Risograph", "f1e7d8 fff5e6 302838 5f5360 a32453 425ca3 b47f1d aea1a1 b53947", "┌┐└┘─│", "▓", "░"),
+}
+# One panel tint per purpose, in _ROLES order.
+_ROLES = ("performance", "trend", "histogram", "allocation", "insights", "tasks", "help", "commands")
+_SURFACES = {
+    "1": "fbfcfd edf4f6 edf0f4 f6f3ed f0f3f7 f5f2ee f5f8fa e9f1f4",
+    "2": "fff0a9 e6edff dcefcf ffe0ed e6dcff fff2d0 f4eae2 ffe0b8",
+    "3": "e5dfd0 d5d9d2 ded3bf cdd1c7 e4d9cb d5c8b4 dedbce ebe0c8",
+    "4": "e9ebe7 d8e3ea e7e7d9 d7e6de e9ddcd d8dfec e6e5e0 f0ead5",
+    "5": "f7e3d2 e3e9f5 f8ebbd f1ddd8 ece7dc f3ebd9 f6f0e5 e1e6f0",
+    "6": "0d2115 07190e 102619 092113 0b1d12 12291a 092015 163320",
+    "7": "fbe7d6 e5e8f5 faebbe f4dceb e6ece4 f5e4da f3e8dc eadced",
+}
+THEME_CHOICES = tuple(_PULSE) + tuple(_THEMES)   # 1–7, plus the classic palettes
+DEFAULT_THEME = "6"
+
+_TRUECOLOR = os.environ.get("COLORTERM", "").lower() in ("truecolor", "24bit")
+_CLASSIC = {k: globals()[k] for k in ("TITLE", "GREEN", "AMBER", "RED", "PURPLE", "CYAN")}
+_CLASSIC_RAMP = list(_RAMP)
+
+_theme_key  = "auto"
+_colored    = True
+_screen     = ""                    # base fg+bg for the whole screen ("" = terminal's own)
+_panel      = ""                    # base fg+bg for panels when colours are flat
+_surfaces: dict = {}
+_log_remap: dict = {}               # classic log colour index -> themed escape
+_BOX        = "┌┐└┘─│"
+_FILL, _EMPTY = "▇", "·"
+
+
+def _sgr(hexcode: str, bg: bool = False) -> str:
+    r, g, b = (int(hexcode[i:i + 2], 16) for i in (0, 2, 4))
+    lead = 48 if bg else 38
+    if _TRUECOLOR:
+        return f"\x1b[{lead};2;{r};{g};{b}m"
+    # nearest xterm-256 entry (colour cube or grey ramp)
+    levels = (0, 95, 135, 175, 215, 255)
+    cube = [min(range(6), key=lambda i: abs(levels[i] - v)) for v in (r, g, b)]
+    grey = min(range(24), key=lambda i: abs(8 + 10 * i - (r + g + b) / 3))
+    def dist(c):
+        return sum((x - y) ** 2 for x, y in zip(c, (r, g, b)))
+    if dist([levels[i] for i in cube]) <= dist([8 + 10 * grey] * 3):
+        n = 16 + 36 * cube[0] + 6 * cube[1] + cube[2]
+    else:
+        n = 232 + grey
+    return f"\x1b[{lead};5;{n}m"
+
+
 def apply_theme(name: str):
-    """Tune the background-sensitive neutrals: 'auto' (default), 'dark', 'light'."""
-    global BORDER, GREY
-    BORDER, GREY = _THEMES.get(name, _THEMES["auto"])
+    """Select a PULSE theme ('1'–'7') or a classic palette ('auto'/'dark'/'light')."""
+    global _theme_key, _screen, _panel, _surfaces, _log_remap, _BOX, _FILL, _EMPTY
+    global TITLE, GREEN, AMBER, RED, PURPLE, CYAN, BORDER, GREY
+    _theme_key = name if name in THEME_CHOICES else DEFAULT_THEME
+    if _theme_key not in _PULSE:
+        globals().update(_CLASSIC)
+        BORDER, GREY = _THEMES[_theme_key]
+        _RAMP[:] = _CLASSIC_RAMP
+        _screen = _panel = ""
+        _surfaces, _log_remap = {}, {}
+        _BOX, _FILL, _EMPTY = "┌┐└┘─│", "▇", "·"
+        return
+    _, colours, _BOX, _FILL, _EMPTY = _PULSE[_theme_key]
+    bg, panel, ink, muted, accent, blue, gold, border, danger = colours.split()
+    TITLE = GREEN = _sgr(accent)
+    PURPLE = CYAN = _sgr(blue)
+    AMBER, RED = _sgr(gold), _sgr(danger)
+    BORDER, GREY = _sgr(border), _sgr(muted)
+    _RAMP[:] = [_sgr(accent)] * 3 + [_sgr(blue)] * 3 + [_sgr(muted)] * 2
+    # Skeuomorphic and Retro OS put light panels on a dark desktop, so text drawn
+    # straight on the desktop needs the panel colour as its ink.
+    dark_desk = _theme_key in ("3", "4")
+    _screen = _sgr(bg, True) + _sgr(panel if dark_desk else ink)
+    _panel = _sgr(panel, True) + _sgr(ink)
+    _surfaces = {r: _sgr(c, True) + _sgr(ink)
+                 for r, c in zip(_ROLES, _SURFACES[_theme_key].split())}
+    _log_remap = {n: _sgr(c) for c, nums in (
+        (accent, (33, 39, 45)), (blue, (32, 31, 37, 38, 141)), (gold, (208,)),
+        (danger, (197,)), (muted, (66, 244, 246))) for n in nums}
+
+
+def toggle_panels():
+    """Switch between per-purpose panel tints and one uniform panel colour."""
+    global _colored
+    _colored = not _colored
+
+
+def theme_key_action(tok: str) -> bool:
+    """Handle a 'theme:N' or 'panels' key token; False if it is something else."""
+    if tok == "panels":
+        toggle_panels()
+    elif tok.startswith("theme:"):
+        apply_theme(tok.split(":", 1)[1])
+    else:
+        return False
+    return True
+
+
+def theme_label() -> str:
+    if _theme_key not in _PULSE:
+        return "Classic"
+    return f"{_PULSE[_theme_key][0]} · {'color' if _colored else 'flat'}"
+
+
+def _paint(line: str, base: str) -> str:
+    """Lay `base` colours under a line, restoring them after every reset."""
+    return f"{base}{line.replace(_R, _R + base)}{_R}" if base else line
+
+
+def _surface(role: str) -> str:
+    return _surfaces.get(role, _panel) if _colored else _panel
+
+
+def _recolour(line: str) -> str:
+    """Map the fixed colours of pre-formatted log lines onto the active theme."""
+    if not _log_remap:
+        return line
+    return re.sub(r"\x1b\[38;5;(\d+)m",
+                  lambda m: _log_remap.get(int(m.group(1)), m.group(0)), line)
 
 
 _SPARK  = "▁▂▃▄▅▆▇█"
@@ -147,17 +272,20 @@ def render(line: list[Seg]) -> str:
     return "".join(f"{ansi}{text}{_R}" if ansi else text for text, ansi in line)
 
 
-def box(title: str, rows: list[list[Seg]], width: int, accent: str = TITLE) -> list[str]:
+def box(title: str, rows: list[list[Seg]], width: int, accent: str | None = None,
+        role: str = "performance") -> list[str]:
     """Wrap styled rows in a titled border of the given total width."""
     inner = width - 2
-    head = [seg("┌─", BORDER), seg(f" {title} ", accent + _BOLD),
-            seg("─" * max(0, inner - len(title) - 3) + "┐", BORDER)]
+    accent = accent or TITLE
+    tl, tr, bl, br, h, v = _BOX
+    head = [seg(tl + h, BORDER), seg(f" {title} ", accent + _BOLD),
+            seg(h * max(0, inner - len(title) - 3) + tr, BORDER)]
     out = [render(_truncate(head, width))]
     for r in rows:
         body = pad(r, inner)
-        out.append(render([seg("│", BORDER)] + body + [seg("│", BORDER)]))
-    out.append(render([seg("└" + "─" * inner + "┘", BORDER)]))
-    return out
+        out.append(render([seg(v, BORDER)] + body + [seg(v, BORDER)]))
+    out.append(render([seg(bl + h * inner + br, BORDER)]))
+    return [_paint(line, _surface(role)) for line in out]
 
 
 # ── log scrolling ──────────────────────────────────────────────────────────────
@@ -192,7 +320,8 @@ def decode_keys(data: bytes) -> list[str]:
             c = chr(data[i]) if data[i] < 128 else ""
             toks.append({"k": "up", "j": "down", "g": "top", "G": "bottom",
                          "b": "pageup", " ": "pagedown", "f": "pagedown",
-                         "\t": "focus"}.get(c, ""))
+                         "\t": "focus", "c": "panels", "C": "panels",
+                     **{n: f"theme:{n}" for n in "1234567"}}.get(c, ""))
             i += 1
     return [t for t in toks if t]
 
@@ -376,7 +505,7 @@ def summary_panel(s: Stats, width: int) -> list[str]:
     for value, label, col in cells:
         big += pad([seg(value, col + _BOLD)], cw, "center")
         lab += pad([seg(label, GREY)], cw, "center")
-    return box("Overview", [big, lab], width, TITLE)
+    return box("Performance", [big, lab], width, TITLE, "performance")
 
 
 def pie_panel(s: Stats, width: int) -> list[str]:
@@ -387,7 +516,7 @@ def pie_panel(s: Stats, width: int) -> list[str]:
     data  = [d for d in data if d[1] > 0]
     total = sum(c for _, c, _ in data)
     if total == 0:
-        return box("Status mix", [[seg(" no pushes logged yet", GREY)]], width, RED)
+        return box("Status mix", [[seg(" no pushes logged yet", GREY)]], width, RED, "allocation")
 
     # cumulative angle boundaries, as fractions of a full turn
     bounds, acc = [], 0
@@ -422,7 +551,7 @@ def pie_panel(s: Stats, width: int) -> list[str]:
         if i < len(legend):
             row += legend[i]
         rows.append(row)
-    return box("Status mix", rows, width, RED)
+    return box("Status mix", rows, width, RED, "allocation")
 
 
 def week_panel(s: Stats, width: int) -> list[str]:
@@ -443,11 +572,11 @@ def week_panel(s: Stats, width: int) -> list[str]:
             col, style = TITLE, ""
         rows.append([
             seg(f" {d.strftime('%a %d')} ", col + style),
-            seg("▇" * fil, col),
-            seg("·" * (bar_w - fil), BORDER),
+            seg(_FILL * fil, col),
+            seg(_EMPTY * (bar_w - fil), BORDER),
             seg(f" {n:>4} ", col + _BOLD),
         ])
-    return box(f"Last 7 days · {s.last7} pushes", rows, width, GREEN)
+    return box(f"Last 7 days · {s.last7} pushes", rows, width, GREEN, "histogram")
 
 
 def recent24_panel(s: Stats, width: int) -> list[str]:
@@ -455,7 +584,7 @@ def recent24_panel(s: Stats, width: int) -> list[str]:
     repos = s.last24_repos[:6]
     title = f"Last 24h · {s.last24_total} commits"
     if not repos:
-        return box(title, [[seg(" no pushes in the last 24 hours", GREY)]], width, CYAN)
+        return box(title, [[seg(" no pushes in the last 24 hours", GREY)]], width, CYAN, "tasks")
     now    = datetime.now()
     namew  = min(20, max(len(n) for n, _, _ in repos))
     peak   = max(c for _, c, _ in repos) or 1
@@ -466,11 +595,11 @@ def recent24_panel(s: Stats, width: int) -> list[str]:
         fil = max(1, round(cnt / peak * bar_w))
         rows.append([
             seg(f" {name[:namew]:<{namew}} ", PURPLE),
-            seg("▇" * fil, GREEN),
+            seg(_FILL * fil, GREEN),
             seg(f" {cnt:>3}", GREEN + _BOLD),
             seg(f"  {_ago(now - dt):>3} ago ", GREY),
         ])
-    return box(title, rows, width, CYAN)
+    return box(title, rows, width, CYAN, "tasks")
 
 
 def sparkline_panel(s: Stats, width: int) -> list[str]:
@@ -485,7 +614,7 @@ def sparkline_panel(s: Stats, width: int) -> list[str]:
     labels = [seg(f"{next(iter(s.per_day)).strftime('%b %d')}"
                   f" → {list(s.per_day)[-1].strftime('%b %d')}"
                   f"   busiest {s.busiest[0].strftime('%b %d')} ({s.busiest[1]})", GREY)]
-    return box("Pushes · last 14 days", [spark, labels], width, GREEN)
+    return box("Pushes · last 14 days", [spark, labels], width, GREEN, "trend")
 
 
 def top_repos_panel(s: Stats, width: int) -> list[str]:
@@ -498,12 +627,12 @@ def top_repos_panel(s: Stats, width: int) -> list[str]:
         fil = max(1, round(n / peak * bar_w))
         rows.append([
             seg(f" {name[:name_w]:<{name_w}} ", PURPLE),
-            seg("▇" * fil, GREEN),
+            seg(_FILL * fil, GREEN),
             seg(f" {n:>4}", GREEN + _BOLD),
         ])
     if not rows:
         rows = [[seg(" no successful pushes yet", GREY)]]
-    return box("Busiest repos", rows, width, PURPLE)
+    return box("Busiest repos", rows, width, PURPLE, "insights")
 
 
 # ANSI-aware width helpers for the split-column joiner
@@ -645,20 +774,21 @@ def _scrollbar(total: int, slots: int, first: int) -> list[bool]:
 
 
 def _framed(title: str, rows: list[str], width: int, bar: list[bool],
-            accent: str, focused: bool) -> list[str]:
+            accent: str, focused: bool, role: str = "commands") -> list[str]:
     """Render `rows` (already exactly inner-wide raw strings) inside a titled box
     with a scrollbar; the left border + title brighten when the pane is focused."""
     inner  = width - 2
     tcol   = accent + _BOLD if focused else accent
     lb     = accent if focused else BORDER            # focus tint on the left border
-    head   = _truncate([seg("┌─", lb), seg(f" {title} ", tcol),
-                        seg("─" * max(0, inner - len(title) - 3) + "┐", BORDER)], width)
+    tl, tr, bl, br, h, v = _BOX
+    head   = _truncate([seg(tl + h, lb), seg(f" {title} ", tcol),
+                        seg(h * max(0, inner - len(title) - 3) + tr, BORDER)], width)
     out = [render(head)]
     for r, line in enumerate(rows):
-        right = f"{accent}█{_R}" if bar[r] else f"{BORDER}│{_R}"
-        out.append(f"{lb}│{_R}{_fit_raw(line, inner)}{right}")
-    out.append(render([seg("└" + "─" * inner + "┘", BORDER)]))
-    return out
+        right = f"{accent}█{_R}" if bar[r] else f"{BORDER}{v}{_R}"
+        out.append(f"{lb}{v}{_R}{_fit_raw(line, inner)}{right}")
+    out.append(render([seg(bl + h * inner + br, BORDER)]))
+    return [_paint(line, _surface(role)) for line in out]
 
 
 def log_box(entries: list[str], width: int, height: int, note: str | None = None,
@@ -671,7 +801,7 @@ def log_box(entries: list[str], width: int, height: int, note: str | None = None
     """
     inner = width - 2
     slots = max(1, height - 2)
-    src = list(entries) if entries else \
+    src = [_recolour(e) for e in entries] if entries else \
         [f"{GREY}{note or ' waiting for watcher.log …'}{_R}"]
     visual: list[str] = []
     for line in src:                                    # wrap each entry, keep order
@@ -713,7 +843,7 @@ def watched_repos_lines(repos: list[dict], stats: "Stats | None") -> list[str]:
 
 def list_box(title: str, lines: list[str], width: int, height: int,
              view: "LogView | None" = None, focused: bool = False,
-             accent: str = CYAN) -> list[str]:
+             accent: str | None = None) -> list[str]:
     """A top-anchored scrollable list box (one row per item, no wrapping)."""
     inner = width - 2
     slots = max(1, height - 2)
@@ -726,7 +856,8 @@ def list_box(title: str, lines: list[str], width: int, height: int,
     window = (lines[scroll:scroll + slots] + [""] * slots)[:slots]
     shown  = f"{title} · {min(scroll + slots, total)}/{total}" if total > slots else \
              f"{title} · {total}"
-    return _framed(shown, window, width, _scrollbar(total, slots, scroll), accent, focused)
+    return _framed(shown, window, width, _scrollbar(total, slots, scroll),
+                   accent or CYAN, focused, "help")
 
 
 def dashboard_column(s: Stats, width: int) -> list[str]:
@@ -774,8 +905,12 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
 
     # ── title bar ─────────────────────────────────────────────────────────────
     now = datetime.now().strftime("%a %d %b · %H:%M:%S")
-    title = pad([seg("  GitHub AutoPush ", TITLE + _BOLD), seg("· Analytics", GREY)],
-                max(0, cols - len(now) - 2)) + [seg(now + "  ", GREY)]
+    # on a dark desktop (themes 3/4) muted text and accents would vanish
+    desk = _theme_key in ("3", "4")
+    head_col, dim_col = ("", "") if desk else (TITLE, GREY)
+    title = pad([seg("  GitHub AutoPush", head_col + _BOLD),
+                 seg(f"  /  Analytics     {theme_label()}", dim_col)],
+                max(0, cols - len(now) - 2)) + [seg(now + "  ", dim_col)]
     lines.append(render(_truncate(title, cols)))
 
     split = (stats is not None and stats.total > 0
@@ -822,15 +957,18 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
     else:
         hint = " + ".join(os.path.basename(p) for p in push_paths)
     live = [seg("↕ scrolled", AMBER)] if scrolled else [seg("● live", GREEN)]
-    footer = [seg("  q", _BOLD), seg(" quit   ", GREY)] + live + [seg(f"  {hint}", GREY)]
+    if desk and not scrolled:
+        live = [seg("● live")]
+    footer = ([seg("  q", _BOLD), seg(" quit   ", dim_col)] + live
+              + [seg("  1–7 theme · C color", dim_col), seg(f"  {hint}", dim_col)])
     lines.append(render(pad(_truncate(footer, cols), cols)))
 
     lines = lines[:height]
     while len(lines) < height:
         lines.append("")
     # pad each line so stale characters from prior frames are wiped
-    body = "\r\n".join(l + "\x1b[K" for l in lines)
-    return HOME + body + "\x1b[J"
+    body = "\r\n".join(f"{_screen}{l.replace(_R, _R + _screen)}\x1b[K" for l in lines)
+    return HOME + body + "\x1b[J" + _R
 
 
 def run(paths: list[str], log_path: str, interval: float, split_cols: int,
@@ -902,6 +1040,8 @@ def run(paths: list[str], log_path: str, interval: float, split_cols: int,
                     if b"q" in data or b"Q" in data or b"\x03" in data:   # q / Ctrl-C
                         break
                     for tok in decode_keys(data):
+                        if theme_key_action(tok):
+                            continue
                         if tok == "focus":
                             focus = "repos" if focus == "logs" else "logs"
                         elif focus == "repos":
@@ -933,8 +1073,8 @@ def main() -> int:
     ap.add_argument("--split-cols", type=int, default=120,
                     help="min terminal width to show the dashboard beside the logs; "
                          "narrower than this shows logs only (default: 120)")
-    ap.add_argument("--theme", choices=("auto", "dark", "light"), default="auto",
-                    help="tune neutral tones for your terminal background (default: auto)")
+    ap.add_argument("--theme", choices=THEME_CHOICES, default=DEFAULT_THEME,
+                    help="1–7 PULSE theme, or classic auto/dark/light (default: 6, CRT)")
     ap.add_argument("--config", default="repos_config.csv",
                     help="watched-repos config for the repo list (default: ./repos_config.csv)")
     args = ap.parse_args()
