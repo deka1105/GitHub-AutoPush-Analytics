@@ -255,3 +255,438 @@
 2026-11-29 19:24:04 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
 2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
 2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/11fda35ee44230a1af390d68ade8e4e0a6368a", inode=318462802, flags=110100, id=1443716057): is_created, is_file, is_hardlink
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce", inode=317134955, flags=20400, id=1443716060): is_directory, is_inode_meta_mod
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P", inode=318462802, flags=111300, id=1443716063): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/23ec6b0bb402d1b386a722f3b3078485e805b0", inode=318462805, flags=110100, id=1443716072): is_created, is_file, is_hardlink
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32", inode=317059144, flags=20400, id=1443716075): is_directory, is_inode_meta_mod
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl", inode=318462805, flags=111300, id=1443716078): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/11fda35ee44230a1af390d68ade8e4e0a6368a", inode=318462802, flags=110100, id=1443716057): is_created, is_file, is_hardlink
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce", inode=317134955, flags=20400, id=1443716060): is_directory, is_inode_meta_mod
+2026-11-29 19:24:04 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/23ec6b0bb402d1b386a722f3b3078485e805b0', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P", inode=318462802, flags=111300, id=1443716063): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/23ec6b0bb402d1b386a722f3b3078485e805b0", inode=318462805, flags=110100, id=1443716072): is_created, is_file, is_hardlink
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32", inode=317059144, flags=20400, id=1443716075): is_directory, is_inode_meta_mod
+2026-11-29 19:24:04 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl", inode=318462805, flags=111300, id=1443716078): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:04 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce/tmp_obj_XJLM1P', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/ce', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/23ec6b0bb402d1b386a722f3b3078485e805b0', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32/tmp_obj_R4vhhl', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/32', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1", inode=318462808, flags=10100, id=1443716081): is_created, is_file
+2026-11-29 19:24:04 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1", inode=318462808, flags=10100, id=1443716081): is_created, is_file
+2026-11-29 19:24:04 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:04 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/94c63ae8dae0be4453679486ff0f633d4cb800", inode=318462808, flags=110100, id=1443716087): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd", inode=316927973, flags=20400, id=1443716090): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1", inode=318462808, flags=111300, id=1443716093): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/94c63ae8dae0be4453679486ff0f633d4cb800", inode=318462808, flags=110100, id=1443716087): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd", inode=316927973, flags=20400, id=1443716090): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1", inode=318462808, flags=111300, id=1443716093): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd/tmp_obj_xz7dB1', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/cd', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024", inode=318462811, flags=19900, id=1443716105): is_coalesced, is_created, is_file, is_modified, is_renamed, is_xattr_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=318462811, flags=10800, id=1443716106): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=305535670, flags=10800, id=1443716107): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024", inode=318462811, flags=19900, id=1443716105): is_coalesced, is_created, is_file, is_modified, is_renamed, is_xattr_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25", inode=318462812, flags=10100, id=1443716110): is_created, is_file
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=318462811, flags=10800, id=1443716106): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=318462811, flags=10800, id=1443716106)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=305535670, flags=10800, id=1443716107): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25", inode=318462812, flags=10100, id=1443716110): is_created, is_file
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc", inode=318462811, flags=10800, id=1443716106)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc.4340203024', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__/dashboard.cpython-311.pyc', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/__pycache__', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/87d1e08d98424c1fbb9ee4e5d38adb23950c9b", inode=318462812, flags=110100, id=1443716116): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/87d1e08d98424c1fbb9ee4e5d38adb23950c9b", inode=318462812, flags=110100, id=1443716116): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62", inode=316958834, flags=20400, id=1443716119): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62", inode=316958834, flags=20400, id=1443716119): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25", inode=318462812, flags=111300, id=1443716122): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25", inode=318462812, flags=111300, id=1443716122): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62/tmp_obj_POhO25', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/62', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM", inode=318462816, flags=10100, id=1443716143): is_created, is_file
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM", inode=318462816, flags=10100, id=1443716143): is_created, is_file
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ]   $ git status --porcelain  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/5402cffc0f68f5f2abb3312119df6996e7c4f4", inode=318462816, flags=110100, id=1443716149): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/5402cffc0f68f5f2abb3312119df6996e7c4f4", inode=318462816, flags=110100, id=1443716149): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2", inode=317352882, flags=20400, id=1443716152): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2", inode=317352882, flags=20400, id=1443716152): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM", inode=318462816, flags=111300, id=1443716155): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM", inode=318462816, flags=111300, id=1443716155): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/pack/pack-5ebc89c0ae9c10233f9d169a644fb7a56f426545.pack", inode=316415445, flags=10400, id=1443716158): is_file, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/pack/pack-5ebc89c0ae9c10233f9d169a644fb7a56f426545.pack", inode=316415445, flags=10400, id=1443716158): is_file, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462795, flags=11900, id=1443716164): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462795, flags=11900, id=1443716164): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716165): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716165): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=317642435, flags=10800, id=1443716166): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=317642435, flags=10800, id=1443716166): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2/tmp_obj_91ODwM', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/c2', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/pack/pack-5ebc89c0ae9c10233f9d169a644fb7a56f426545.pack', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/pack/pack-5ebc89c0ae9c10233f9d169a644fb7a56f426545.pack', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716165)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716165)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ]   stdout: A  "Previous Versions/auto_git_push_pre_pulse.py"
+A  "Previous Versions/dashboard_pre_pulse.py"
+M  auto_git_push.py
+M  dashboard.py
+M  push_log.csv
+MM watcher_mac.log
+M  watcher_mac.log.1
+M  watcher_mac.log.2
+M  watcher_mac.log.3
+2026-11-29 19:24:05 [DEBUG   ]   $ git -c core.quotepath=false diff --cached --name-only -z  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462819, flags=10300, id=1443716172): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462819, flags=10300, id=1443716172): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ]   stdout: Previous Versions/auto_git_push_pre_pulse.py Previous Versions/dashboard_pre_pulse.py auto_git_push.py dashboard.py push_log.csv watcher_mac.log watcher_mac.log.1 watcher_mac.log.2 watcher_mac.log.3 
+2026-11-29 19:24:05 [DEBUG   ]   $ git diff --cached --name-only  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ]   stdout: Previous Versions/auto_git_push_pre_pulse.py
+Previous Versions/dashboard_pre_pulse.py
+auto_git_push.py
+dashboard.py
+push_log.csv
+watcher_mac.log
+watcher_mac.log.1
+watcher_mac.log.2
+watcher_mac.log.3
+2026-11-29 19:24:05 [DEBUG   ]   $ git diff --cached --name-only  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ]   stdout: Previous Versions/auto_git_push_pre_pulse.py
+Previous Versions/dashboard_pre_pulse.py
+auto_git_push.py
+dashboard.py
+push_log.csv
+watcher_mac.log
+watcher_mac.log.1
+watcher_mac.log.2
+watcher_mac.log.3
+2026-11-29 19:24:05 [INFO    ] [GitHub-AutoPush-Analytics] Committing: auto-push: 9 files changed [2026-11-29 19:24:05]
+2026-11-29 19:24:05 [DEBUG   ]   $ git commit -m auto-push: 9 files changed [2026-11-29 19:24:05]
+
+Modified files:
+- Previous Versions/auto_git_push_pre_pulse.py
+- Previous Versions/dashboard_pre_pulse.py
+- auto_git_push.py
+- dashboard.py
+- push_log.csv
+- watcher_mac.log
+- watcher_mac.log.1
+- watcher_mac.log.2
+- watcher_mac.log.3  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/882cc8e274150a88f58d06aeff55c77da3f881", inode=318462821, flags=110100, id=1443716184): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79", inode=316878352, flags=20400, id=1443716187): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq", inode=318462821, flags=111300, id=1443716190): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/882cc8e274150a88f58d06aeff55c77da3f881", inode=318462821, flags=110100, id=1443716184): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/3f72752dc33436f82e5272197caa6c13707b8d", inode=318462824, flags=110100, id=1443716199): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79", inode=316878352, flags=20400, id=1443716187): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6", inode=317110280, flags=20400, id=1443716202): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq", inode=318462821, flags=111300, id=1443716190): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn", inode=318462824, flags=111300, id=1443716205): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/3f72752dc33436f82e5272197caa6c13707b8d", inode=318462824, flags=110100, id=1443716199): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462820, flags=11900, id=1443716211): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6", inode=317110280, flags=20400, id=1443716202): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462820, flags=10800, id=1443716212): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn", inode=318462824, flags=111300, id=1443716205): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716213): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462820, flags=11900, id=1443716211): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/COMMIT_EDITMSG", inode=260854749, flags=11400, id=1443716219): is_file, is_inode_meta_mod, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462820, flags=10800, id=1443716212): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul", inode=318462827, flags=11100, id=1443716225): is_created, is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462795, flags=10800, id=1443716213): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/882cc8e274150a88f58d06aeff55c77da3f881', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/COMMIT_EDITMSG", inode=260854749, flags=11400, id=1443716219): is_file, is_inode_meta_mod, is_modified
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul", inode=318462827, flags=11100, id=1443716225): is_created, is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/882cc8e274150a88f58d06aeff55c77da3f881', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/3f72752dc33436f82e5272197caa6c13707b8d', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79/tmp_obj_J7fWHq', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/79', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/3f72752dc33436f82e5272197caa6c13707b8d', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462820, flags=10800, id=1443716212)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6/tmp_obj_A3MeAn', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/a6', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462820, flags=10800, id=1443716212)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/COMMIT_EDITMSG', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/COMMIT_EDITMSG', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/ad547e9414895064f0ce5dfcd29f14e67487c7", inode=318462827, flags=110100, id=1443716228): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/ad547e9414895064f0ce5dfcd29f14e67487c7", inode=318462827, flags=110100, id=1443716228): is_created, is_file, is_hardlink
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0", inode=317135006, flags=20400, id=1443716231): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0", inode=317135006, flags=20400, id=1443716231): is_directory, is_inode_meta_mod
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul", inode=318462827, flags=111300, id=1443716234): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul", inode=318462827, flags=111300, id=1443716234): is_coalesced, is_created, is_file, is_hardlink, is_modified, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/HEAD", inode=312424192, flags=11000, id=1443716246): is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/HEAD", inode=312424192, flags=11000, id=1443716246): is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/refs/heads/main", inode=312424194, flags=11000, id=1443716249): is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/refs/heads/main", inode=312424194, flags=11000, id=1443716249): is_file, is_modified
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock", inode=318462831, flags=11900, id=1443716252): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock", inode=318462831, flags=11900, id=1443716252): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=318462831, flags=10800, id=1443716253): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=318462831, flags=10800, id=1443716253): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=317642380, flags=10800, id=1443716254): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=317642380, flags=10800, id=1443716254): is_file, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock", inode=318462830, flags=10300, id=1443716257): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock", inode=318462830, flags=10300, id=1443716257): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE", inode=317642434, flags=10200, id=1443716266): is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE", inode=317642434, flags=10200, id=1443716266): is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock", inode=318462832, flags=10300, id=1443716269): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock", inode=318462832, flags=10300, id=1443716269): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock", inode=318462833, flags=10300, id=1443716272): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock", inode=318462833, flags=10300, id=1443716272): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0/tmp_obj_HP4yul', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/e0', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/HEAD', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/HEAD', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/refs/heads/main', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/logs/refs/heads/main', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='', event_type='modified', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=318462831, flags=10800, id=1443716253)
+2026-11-29 19:24:05 [DEBUG   ] Destination event for rename is NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main", inode=318462831, flags=10800, id=1443716253)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileMovedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main.lock', dest_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main', event_type='moved', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads/main', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/refs/heads', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/HEAD.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/AUTO_MERGE.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/packed-refs.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock", inode=318462834, flags=10300, id=1443716281): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock", inode=318462834, flags=10300, id=1443716281): is_coalesced, is_created, is_file, is_removed
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileCreatedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock', dest_path='', event_type='created', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event FileDeletedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects/maintenance.lock', dest_path='', event_type='deleted', is_directory=False, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] queue_event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ] drop event DirModifiedEvent(src_path='/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/objects', dest_path='', event_type='modified', is_directory=True, is_synthetic=False)
+2026-11-29 19:24:05 [DEBUG   ]   stdout: [main e0ad547] auto-push: 9 files changed [2026-11-29 19:24:05]
+ 9 files changed, 63195 insertions(+), 63672 deletions(-)
+ create mode 100644 Previous Versions/auto_git_push_pre_pulse.py
+ create mode 100644 Previous Versions/dashboard_pre_pulse.py
+2026-11-29 19:24:05 [INFO    ] [GitHub-AutoPush-Analytics] Pull --rebase before push…
+2026-11-29 19:24:05 [DEBUG   ]   $ git stash --include-untracked  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index.lock", inode=318462835, flags=11900, id=1443716290): is_coalesced, is_created, is_file, is_modified, is_renamed
+2026-11-29 19:24:05 [DEBUG   ] NativeEvent(path="/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics/.git/index", inode=318462820, flags=10800, id=1443716292): is_file, is_renamed
+2026-11-29 19:24:43 [WARNING ] ======================================================================
+2026-11-29 19:24:43 [WARNING ] --log push_log.csv is the RETIRED shared archive, not a live log.
+2026-11-29 19:24:43 [WARNING ] Both machines appending to it is what caused the committed
+2026-11-29 19:24:43 [WARNING ] conflict markers. Drop the flag to use push_log_mac.csv.
+2026-11-29 19:24:43 [WARNING ] ======================================================================
+2026-11-29 19:24:43 [INFO    ] ============================================================
+2026-11-29 19:24:43 [INFO    ] Auto Git Pusher v4 starting
+2026-11-29 19:24:43 [INFO    ]   Config CSV : repos_config.csv
+2026-11-29 19:24:43 [INFO    ]   Push log   : push_log.csv
+2026-11-29 19:24:43 [INFO    ]   Watcher log: watcher_mac.log
+2026-11-29 19:24:43 [INFO    ] ============================================================
+2026-11-29 19:24:43 [INFO    ] Loaded 429 repo(s) from repos_config.csv
+2026-11-29 19:24:43 [INFO    ] [TestWatcher] Setting up repo…
+2026-11-29 19:24:43 [DEBUG   ]   $ git remote get-url origin  [cwd=/Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: https://github.com/deka1105/TestWatcher.git
+2026-11-29 19:24:44 [INFO    ] [TestWatcher] Repo ready at /Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher
+2026-11-29 19:24:44 [INFO    ] [TestWatcher] Startup sync — checking for offline changes…
+2026-11-29 19:24:44 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: e1ff07f076ddb10156c99d94a9fa44578aee363b
+2026-11-29 19:24:44 [DEBUG   ]   $ git stash --include-untracked  [cwd=/Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: No local changes to save
+2026-11-29 19:24:44 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: Already up to date.
+2026-11-29 19:24:44 [DEBUG   ]   stderr: From https://github.com/deka1105/TestWatcher
+ * branch            HEAD       -> FETCH_HEAD
+2026-11-29 19:24:44 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher]
+2026-11-29 19:24:44 [INFO    ] [TestWatcher] Startup sync: nothing to push — already up to date.
+2026-11-29 19:24:44 [INFO    ] [TestWatcher] Watching: /Users/shubhamarundekatey/ClaudeCode/Day9/TestWatcher
+2026-11-29 19:24:44 [INFO    ] [MultistockDashboard] Setting up repo…
+2026-11-29 19:24:44 [DEBUG   ]   $ git remote get-url origin  [cwd=/Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: https://github.com/deka1105/MultistockDashboard.git
+2026-11-29 19:24:44 [INFO    ] [MultistockDashboard] Repo ready at /Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard
+2026-11-29 19:24:44 [INFO    ] [MultistockDashboard] Startup sync — checking for offline changes…
+2026-11-29 19:24:44 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: 7640868b2fd52cc87696fbd63da1ce39bd73cf27
+2026-11-29 19:24:44 [DEBUG   ]   $ git stash --include-untracked  [cwd=/Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: No local changes to save
+2026-11-29 19:24:44 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: Already up to date.
+2026-11-29 19:24:44 [DEBUG   ]   stderr: From https://github.com/deka1105/MultistockDashboard
+ * branch            HEAD       -> FETCH_HEAD
+2026-11-29 19:24:44 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard]
+2026-11-29 19:24:44 [INFO    ] [MultistockDashboard] Startup sync: nothing to push — already up to date.
+2026-11-29 19:24:44 [INFO    ] [MultistockDashboard] Watching: /Users/shubhamarundekatey/ClaudeCode/day3/MultistockDashboard
+2026-11-29 19:24:44 [INFO    ] [PlayBooks] Setting up repo…
+2026-11-29 19:24:44 [DEBUG   ]   $ git remote get-url origin  [cwd=/Users/shubhamarundekatey/ClaudeCode/day0]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: https://github.com/deka1105/Playbooks.git
+2026-11-29 19:24:44 [INFO    ] [PlayBooks] Repo ready at /Users/shubhamarundekatey/ClaudeCode/day0
+2026-11-29 19:24:44 [INFO    ] [PlayBooks] Startup sync — checking for offline changes…
+2026-11-29 19:24:44 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/day0]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: 77440bc85652fe7d8531bcd9207006a1507a719b
+2026-11-29 19:24:44 [DEBUG   ]   $ git stash --include-untracked  [cwd=/Users/shubhamarundekatey/ClaudeCode/day0]
+2026-11-29 19:24:44 [DEBUG   ]   stdout: No local changes to save
+2026-11-29 19:24:44 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/day0]
+2026-11-29 19:24:45 [DEBUG   ]   stdout: Already up to date.
+2026-11-29 19:24:45 [DEBUG   ]   stderr: From https://github.com/deka1105/Playbooks
+ * branch            HEAD       -> FETCH_HEAD
+2026-11-29 19:24:45 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/Users/shubhamarundekatey/ClaudeCode/day0]
+2026-11-29 19:24:45 [INFO    ] [PlayBooks] Startup sync: nothing to push — already up to date.
+2026-11-29 19:24:45 [INFO    ] [PlayBooks] Watching: /Users/shubhamarundekatey/ClaudeCode/day0
+2026-11-29 19:24:45 [INFO    ] [GitHub-AutoPush-Analytics] Setting up repo…
+2026-11-29 19:24:45 [DEBUG   ]   $ git remote get-url origin  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:45 [DEBUG   ]   stdout: https://github.com/deka1105/GitHub-AutoPush-Analytics.git
+2026-11-29 19:24:45 [INFO    ] [GitHub-AutoPush-Analytics] Repo ready at /Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics
+2026-11-29 19:24:45 [INFO    ] [GitHub-AutoPush-Analytics] Startup sync — checking for offline changes…
+2026-11-29 19:24:45 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
+2026-11-29 19:24:45 [DEBUG   ]   stdout: e0ad547e9414895064f0ce5dfcd29f14e67487c7
+2026-11-29 19:24:45 [DEBUG   ]   $ git stash --include-untracked  [cwd=/Users/shubhamarundekatey/ClaudeCode/day10/GitHub-AutoPush-Analytics]
