@@ -36,37 +36,21 @@ def env(n, a, r):
 # ── pad: Am – F – C – G, one chord per bar, soft detuned saws through a low-pass
 CHORDS = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 55, 60, 64], [55, 59, 62, 67]]
 pad = np.zeros(N)
-bar = BEAT * 4
-k = 0
-start = 0.0
-while start < DUR:
-    notes = CHORDS[k % 4]
-    if start >= 19.2:                              # outro: resolve on Am(add9) and hold
-        notes = [45, 57, 60, 64, 71]
-    length = (DUR - start) if start >= 19.2 else bar + 0.4
-    n = int(length * SR)
-    tt = np.arange(n) / SR
+bar = BEAT * 4                                     # 2.4s: 8 bars land exactly on the 19.2s outro
+
+
+def chord(notes, length, attack, release):
+    n = int(length * SR); tt = np.arange(n) / SR
     v = np.zeros(n)
     for m in notes:
         for det in (-0.08, 0.08):
-            f = hz(m + det)
-            v += sum(np.sin(2 * np.pi * f * h * tt) / h for h in (1, 2, 3, 4)) * 0.18
-    v *= env(n, 0.35, 0.6 if start < 19.2 else 2.2)
-    place(pad, v, start)
-    if start >= 19.2:
-        break
-    start = round(start + bar, 4)
-    if 19.2 - start < bar and start < 19.2:       # the last full chord leads into the outro
-        nxt = 19.2
-        n2 = int((nxt - start + 0.4) * SR)
-        tt = np.arange(n2) / SR
-        v = np.zeros(n2)
-        for m in CHORDS[(k + 1) % 4]:
-            for det in (-0.08, 0.08):
-                v += sum(np.sin(2 * np.pi * hz(m + det) * h * tt) / h for h in (1, 2, 3, 4)) * 0.18
-        place(pad, v * env(n2, 0.3, 0.5), start)
-        start = 19.2
-    k += 1
+            v += sum(np.sin(2 * np.pi * hz(m + det) * h * tt) / h for h in (1, 2, 3, 4)) * 0.18
+    return v * env(n, attack, release)
+
+
+for k in range(8):
+    place(pad, chord(CHORDS[k % 4], bar + 0.4, 0.35, 0.6), k * bar)
+place(pad, chord([45, 57, 60, 64, 71], DUR - 19.2, 0.25, 2.2), 19.2)   # resolve on Am(add9)
 # the filter opens as the video builds
 cut = np.interp(t_all, [0, 3, 11.4, 19.2, DUR], [500, 900, 1600, 2000, 1200])
 pad = 0.5 * lp(pad, 700) + 0.5 * lp(pad, 1800) * (cut - 500) / 1500
