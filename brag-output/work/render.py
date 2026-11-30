@@ -92,7 +92,7 @@ def product_frames():
     return home, fail
 
 
-def log_strip(cols=64, size=21):
+def log_strip(cols=64, size=21, short=False):
     """Real watcher activity lines, styled by the dashboard's own formatter."""
     keep = re.compile(r"Push successful|Committing|CREATED|MODIFIED|DELETED|Staged|Pushing")
     out = []
@@ -100,7 +100,12 @@ def log_strip(cols=64, size=21):
         for line in open(name, encoding="utf-8", errors="replace"):
             m = d._LOG_RE.match(line.rstrip("\n"))
             if m and m.group(2) == "INFO" and keep.search(m.group(3)) and "📊" not in line:
-                out.append(d._format_tail(m.group(1)[11:], m.group(2), m.group(3)))
+                if short:
+                    rm = d._REPO_RE.match(m.group(3))
+                    repo, msg = (rm.group(1), rm.group(2)) if rm else ("", m.group(3))
+                    out.append(f"{d.GREY}{m.group(1)[11:16]}{d._R}  {repo[:14]:<14}  {msg}")
+                else:
+                    out.append(d._format_tail(m.group(1)[11:], m.group(2), m.group(3)))
         if len(out) > 400:
             break
     out = out[-90:]
@@ -155,9 +160,12 @@ def rrect(canvas, box, fill, outline, alpha=1.0, r=16, width=2):
 
 # ── assets, built once ────────────────────────────────────────────────────────
 (HOME, HCW, HCH), (FAIL, FCW, FCH) = product_frames()
-STRIP, SCW, SCH = log_strip()
+STRIP, SCW, SCH = log_strip(46, 21, short=True)
 FAINT_STRIP, _, FSCH = log_strip(150, 22)
 HOURS = hours()
+_rows = [r for r in csv.DictReader(open("push_log.csv", encoding="utf-8", errors="replace"))
+         if r.get("status") == "success"]
+PUSHES, REPOS = len(_rows), len({r["repo_name"] for r in _rows})
 HOME_BG = Image.new("RGBA", HOME.size, BG + (255,)); HOME_BG.alpha_composite(HOME); HOME = HOME_BG
 
 
@@ -170,7 +178,7 @@ def s1_hook(c, t):                       # 0.0 – 3.0
         y = H - lines * FSCH
         blit(c, FAINT_STRIP.crop((0, 0, FAINT_STRIP.width, FAINT_STRIP.height)), (90, y),
              0.10 * a * ease((t - 0.45) / 0.4))
-        rrect(c, (0, 0, W, 300), BG, None, 1.0, r=0)            # keep the top calm
+        rrect(c, (0, 0, W, 880), BG, None, 1.0, r=0)            # log stays in the bottom band
     press = 1.0 - clamp(abs(t - 0.52) / 0.1)
     for i, (glyph, x) in enumerate((("⌘", W / 2 - 78), ("S", W / 2 + 78))):
         dy = 6 * press
@@ -190,13 +198,13 @@ def s1_hook(c, t):                       # 0.0 – 3.0
 def s2_reveal(c, t):                     # 3.0 – 7.2
     a = life(t, 3.0, 7.2)
     k = ease((t - 3.0) / 0.45)
-    text(c, "GitHub AutoPush", (140, 330), av(112), INK, a * k, rise=18 * (1 - k))
+    text(c, "GitHub AutoPush", (120, 330), av(100), INK, a * k, rise=18 * (1 - k))
     k2 = ease((t - 3.45) / 0.45)
     for i, line in enumerate(("Commits and pushes your work", "while you're still doing it.")):
-        text(c, line, (144, 500 + i * 66), av(52, 7), MUTED, a * k2, rise=14 * (1 - k2))
+        text(c, line, (124, 490 + i * 66), av(50, 7), MUTED, a * k2, rise=14 * (1 - k2))
     # the live log pane
     kp = ease((t - 3.2) / 0.5)
-    x0, y0, x1, y1 = 1000, 150, 1800, 930
+    x0, y0, x1, y1 = 1080, 150, 1800, 930
     rrect(c, (x0, y0 + 30 * (1 - kp), x1, y1 + 30 * (1 - kp)), PANEL, BORDER, a * kp, r=16)
     text(c, "Live log", (x0 + 28, y0 + 26 + 30 * (1 - kp)), me(24), MUTED, a * kp)
     text(c, "● ", (x1 - 110, y0 + 26 + 30 * (1 - kp)), me(24), NOW, a * kp)
@@ -222,25 +230,26 @@ def s3_proof(c, t):                      # 7.2 – 11.4
     img = HOME.resize((round(HOME.width * s), round(HOME.height * s)), Image.BILINEAR)
     blit(c, img, (tx - cx * s, ty - cy * s + 60 * (1 - k)), a * k)
     # calm space on the right for the figure
+    kz = ease((t - 8.0) / 0.5)
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
     for i in range(240):
-        sd.line([(1040 + i, 0), (1040 + i, H)], fill=BG + (round(235 * (i / 240) * a * z),))
-    sd.rectangle([1280, 0, W, H], fill=BG + (round(235 * a * z),))
+        sd.line([(1000 + i, 0), (1000 + i, H)], fill=BG + (round(255 * (i / 240) * a * kz),))
+    sd.rectangle([1240, 0, W, H], fill=BG + (round(255 * a * kz),))
     c.alpha_composite(shade)
-    kc = ease((t - 8.3) / 1.0)
-    n = round(8456 * kc)
-    ka = a * ease((t - 8.3) / 0.3)
+    kc = ease((t - 8.5) / 1.0)
+    n = round(PUSHES * kc)
+    ka = a * ease((t - 8.5) / 0.3)
     text(c, f"{n:,}", (1340, 360), av(170), INK, ka)
     text(c, "pushes since March", (1348, 560), av(56, 7), MUTED, ka)
     kb = a * ease((t - 9.3) / 0.35)
-    text(c, "across 64 repos, no git commit typed", (1350, 650), me(26), MUTED, kb)
+    text(c, f"across {REPOS} repos", (1350, 650), me(28), MUTED, kb)
 
 
 def s4_midnight(c, t):                   # 11.4 – 15.0
     a = life(t, 11.4, 15.0)
     k = ease((t - 11.5) / 0.4)
-    text(c, "1,264 of them after midnight.", (160, 150), av(88), INK, a * k, rise=14 * (1 - k))
+    text(c, f"{sum(HOURS[:5]):,} of them after midnight.", (160, 150), av(88), INK, a * k, rise=14 * (1 - k))
     text(c, "pushes by hour of day, March 11 to November 29", (164, 268), me(26), MUTED, a * k)
     x0, x1, base, top = 170, 1750, 900, 380
     peak = max(HOURS)
@@ -285,9 +294,11 @@ def s5_failures(c, t):                   # 15.0 – 19.2
 
 def s6_outro(c, t):                      # 19.2 – 22.8
     a = ease((t - 19.3) / 0.4)
-    text(c, "●", (W / 2 - 470, 400), av(64), NOW, a, "mm")
-    text(c, "GitHub AutoPush Analytics", (W / 2 + 30, 400), av(96), INK, a, "mm",
-         rise=12 * (1 - a))
+    name, f = "GitHub AutoPush Analytics", av(96)
+    wn = f.getlength(name)
+    left = W / 2 - (wn + 64) / 2
+    text(c, "●", (left, 400), av(52), NOW, a, "lm")
+    text(c, name, (left + 64, 400), f, INK, a, "lm", rise=12 * (1 - a))
     k2 = ease((t - 19.8) / 0.4)
     text(c, "This video got auto-pushed too.", (W / 2, 560), av(60, 7), MUTED, k2, "mm",
          rise=12 * (1 - k2))
