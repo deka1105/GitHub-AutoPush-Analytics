@@ -203,10 +203,8 @@ def s2_reveal(c, t):                     # 3.0 – 7.2
     text(c, "live", (x1 - 80, y0 + 26 + 30 * (1 - kp)), me(24), MUTED, a * kp)
     inner = (x0 + 24, y0 + 70, x1 - 24, y1 - 24)
     shown = STRIP.crop((0, 0, min(STRIP.width, inner[2] - inner[0]), STRIP.height))
-    lines = 6 + (t - 3.0) * 5.0                                   # new lines arriving
-    scroll = (len(range(90)) - 0) * SCH
-    top = STRIP.height - lines * SCH                               # newest at the bottom
-    view = shown.crop((0, max(0, top - (inner[3] - inner[1])), shown.width, max(1, top)))
+    end = round((60 + (t - 3.0) * 5.0) * SCH)                     # new lines arrive at the bottom
+    view = shown.crop((0, max(0, end - (inner[3] - inner[1])), shown.width, end))
     blit(c, view, (inner[0], inner[3] - view.height), a * kp)
 
 
