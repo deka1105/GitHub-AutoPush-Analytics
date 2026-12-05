@@ -96,6 +96,7 @@ _PULSE = {
     "5": ("Bauhaus", "f1ede4 fffbf0 2d2822 5f564b a32c23 3157ad b18e24 b4a9a0 bd4337", "┌┐└┘─│", "■", "·"),
     "6": ("CRT Terminal", "020b05 07170b bedfc4 83ad8c 72e89b 45a96b 9cc6a6 2a593c e7ab6e", "┌┐└┘─│", "█", "░"),
     "7": ("Risograph", "f1e7d8 fff5e6 302838 5f5360 a32453 425ca3 b47f1d aea1a1 b53947", "┌┐└┘─│", "▓", "░"),
+    "8": ("Neon", "07040f 110a22 f4f1ff a99fd6 00e5ff ff2ec4 ffb300 4a2f8a ff3d5a", "╭╮╰╯─│", "█", "·"),
 }
 # One panel tint per purpose, in _ROLES order.
 _ROLES = ("performance", "trend", "histogram", "allocation", "insights", "tasks", "help", "commands")
@@ -107,8 +108,9 @@ _SURFACES = {
     "5": "f7e3d2 e3e9f5 f8ebbd f1ddd8 ece7dc f3ebd9 f6f0e5 e1e6f0",
     "6": "0d2115 07190e 102619 092113 0b1d12 12291a 092015 163320",
     "7": "fbe7d6 e5e8f5 faebbe f4dceb e6ece4 f5e4da f3e8dc eadced",
+    "8": "1a0b2e 07202b 0b2416 2b0a26 2a1d05 0c1433 160f2c 220a2a",
 }
-THEME_CHOICES = tuple(_PULSE) + tuple(_THEMES)   # 1–7, plus the classic palettes
+THEME_CHOICES = tuple(_PULSE) + tuple(_THEMES)   # 1–8, plus the classic palettes
 DEFAULT_THEME = "6"
 
 _TRUECOLOR = os.environ.get("COLORTERM", "").lower() in ("truecolor", "24bit")
@@ -144,7 +146,7 @@ def _sgr(hexcode: str, bg: bool = False) -> str:
 
 
 def apply_theme(name: str):
-    """Select a PULSE theme ('1'–'7') or a classic palette ('auto'/'dark'/'light')."""
+    """Select a PULSE theme ('1'–'8') or a classic palette ('auto'/'dark'/'light')."""
     global _theme_key, _screen, _panel, _surfaces, _log_remap, _BOX, _FILL, _EMPTY
     global TITLE, GREEN, AMBER, RED, PURPLE, CYAN, BORDER, GREY
     _theme_key = name if name in THEME_CHOICES else DEFAULT_THEME
@@ -370,7 +372,7 @@ def decode_keys(data: bytes) -> list[str]:
             toks.append({"k": "up", "j": "down", "g": "top", "G": "bottom",
                          "b": "pageup", " ": "pagedown", "f": "pagedown",
                          "\t": "focus", "c": "panels", "C": "panels",
-                     **{n: f"theme:{n}" for n in "1234567"}}.get(c, ""))
+                     **{n: f"theme:{n}" for n in "12345678"}}.get(c, ""))
             i += 1
     return [t for t in toks if t]
 
@@ -1014,7 +1016,7 @@ def frame(stats: Stats | None, logs: list[str], err: str | None,
     if desk and not scrolled:
         live = [seg("● live")]
     footer = ([seg("  q", _BOLD), seg(" quit   ", dim_col)] + live
-              + [seg("  V deep dive · 1–7 theme · C color", dim_col), seg(f"  {hint}", dim_col)])
+              + [seg("  V deep dive · 1–8 theme · C color", dim_col), seg(f"  {hint}", dim_col)])
     lines.append(render(pad(_truncate(footer, cols), cols)))
 
     lines = lines[:height]
@@ -1124,7 +1126,7 @@ def main() -> int:
                     help="min terminal width to show the dashboard beside the logs; "
                          "narrower than this shows logs only (default: 120)")
     ap.add_argument("--theme", choices=THEME_CHOICES, default=None,
-                    help="1–7 PULSE theme, or classic auto/dark/light "
+                    help="1–8 PULSE theme, or classic auto/dark/light "
                          "(default: the last one picked, else 6, CRT)")
     ap.add_argument("--config", default="repos_config.csv",
                     help="watched-repos config for the repo list (default: ./repos_config.csv)")

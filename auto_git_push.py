@@ -1372,9 +1372,9 @@ def main():
     parser.add_argument("--split-cols", type=int, default=120,
                         help="Min terminal width to show the dashboard beside the logs; "
                              "narrower shows logs only (default: 120)")
-    parser.add_argument("--theme", choices=("1", "2", "3", "4", "5", "6", "7",
+    parser.add_argument("--theme", choices=("1", "2", "3", "4", "5", "6", "7", "8",
                                             "auto", "dark", "light"), default=None,
-                        help="Dashboard theme: 1–7 PULSE themes (keys 1–7 switch live, "
+                        help="Dashboard theme: 1–8 PULSE themes (keys 1–8 switch live, "
                              "C toggles panel colors), or classic auto/dark/light "
                              "(default: the last one picked, else 6)")
     args = parser.parse_args()

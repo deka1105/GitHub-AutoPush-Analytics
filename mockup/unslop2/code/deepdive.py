@@ -375,12 +375,12 @@ _KEYS = [("V", "Next view: Home → Overview → Trends → Failures → Repos")
          ("← →", "Inspect a point on the trend chart"), ("Enter", "Open the Repos view"),
          ("/", "Search repos, failures and log"), ("Ctrl+P  :", "Command palette"),
          ("E", "Export the current view to ~/Downloads"),
-         ("1–7", "Theme, remembered across restarts"), ("C", "Panel tints on or off"),
+         ("1–8", "Theme, remembered across restarts"), ("C", "Panel tints on or off"),
          ("H", "Toggle this help")]
 _COMMANDS = [("window 24h|7d|30d|all", "change the time window"),
              ("view overview|trends|failures|repos", "switch view"),
              ("repo NAME", "open a repo"), ("search TEXT", "filter repos and log"),
-             ("export [name.csv]", "save the current view"), ("theme 1-7", "switch theme"),
+             ("export [name.csv]", "save the current view"), ("theme 1-8", "switch theme"),
              ("self show|hide", "the watcher's own repo"), ("home", "back to the dashboard")]
 
 
@@ -471,7 +471,7 @@ def render(stats, logs, err, log_path, cols, rows, repos):
         foot = [d.seg("  ")] + d.key_hints(
             [("Esc", "home"), ("V", "view"), ("F", "window"), ("X", "watcher repo"),
              ("/", "search"), (":", "commands"), ("E", "export"), ("H", "help"),
-             ("1–7", "theme")], muted)
+             ("1–8", "theme")], muted)
     foot = d.render(d._truncate(foot, cols))
     lines = [d._fit_raw(l, cols).rstrip() if d._plain_len(l) > cols else l
              for l in head + body + [foot]][:height]
@@ -563,7 +563,7 @@ def _command(text: str):
         UI.cursor = repo_names(_dated()).index(found)
     elif word == "export":
         UI.notice = export(arg)
-    elif word == "theme" and arg in tuple("1234567"):
+    elif word == "theme" and arg in tuple("12345678"):
         d.theme_key_action(f"theme:{arg}")
     elif word == "self" and arg in ("show", "hide"):
         UI.hide_self = arg == "hide"
@@ -633,7 +633,7 @@ def handle(tok: str) -> bool:
             UI.cursor = max(0, UI.cursor + step)
         else:
             UI.scroll = max(0, UI.scroll + step)
-    elif tok in tuple("1234567"):
+    elif tok in tuple("12345678"):
         d.theme_key_action(f"theme:{tok}")
     elif tok in ("c", "C"):
         d.theme_key_action("panels")
