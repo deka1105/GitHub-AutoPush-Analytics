@@ -453,8 +453,83 @@ class LiveUI:
         self._repos_view   = _dash.LogView() if _dash else None
         self._focus        = "logs"
         self._old_term     = None            # saved stdin tty state (for scroll keys)
+        self._loading      = None            # startup progress for the loading card
         if _dash:
             _dash.deepdive.UI.in_flight = 0  # lets the deep dive show watcher health
+
+    # -- startup "Loading repos" card ------------------------------------------
+    def loading_update(self, counts: dict, done: int, total: int, current: str = ""):
+        """Called by the loader before/after each repo; the render thread draws it."""
+        self._loading = {"counts": dict(counts), "done": done, "total": total,
+                         "current": current, "t0": (self._loading or {}).get("t0", time.time()),
+                         "finished": None}
+
+    def loading_finished(self):
+        if self._loading:
+            self._loading = dict(self._loading, finished=time.time(), current="")
+
+    _CARD_LINGER = 8.0      # seconds the finished card stays up
+
+    def _loading_card(self, cols: int, rows: int) -> str:
+        """The card as absolute-positioned ANSI, top-right of the log pane."""
+        st = self._loading
+        if not st:
+            return ""
+        if st["finished"] and time.time() - st["finished"] > self._CARD_LINGER:
+            self._loading = None
+            return ""
+        done, n, c = st["done"], st["total"], st["counts"]
+        elapsed = (st["finished"] or time.time()) - st["t0"]
+        mins, secs = divmod(int(elapsed), 60)
+        took = f"{mins}m{secs:02d}s" if mins else f"{secs}s"
+        key = (tuple(sorted(c.items())), done, bool(st["finished"]))
+        if getattr(self, "_card_key", None) != key:     # the donut is the slow part
+            self._card_key = key
+            w = c.get("watching", 0)
+            if st["finished"]:
+                hdr = f"{_BOLD}{w} of {sum(c.values())} repos watching{_R}"
+                lab = (f"{w}/{n}", "watching")
+            else:
+                hdr = f"{_BOLD}Setting up {done} of {n}{_R}"
+                lab = (f"{done}/{n}", "loading")
+            self._card_donut = render_repo_donut(c, label=lab, header=hdr)
+        body = list(self._card_donut)
+
+        # Cover the live-log pane exactly: in split view it starts right after
+        # the dashboard column (same maths as dashboard.frame); otherwise sit
+        # top-right at a fixed width.
+        if cols >= self.split_cols:
+            x0 = min(56, max(44, cols // 2)) + 2         # 1-based first column
+        else:
+            x0 = cols - 63
+        W = cols - x0 - 1                                # inner width
+        if W < 58 or rows < len(body) + 8:
+            return ""
+        base = (_dash._panel if _dash else "") or ""
+        border = (getattr(_dash, "BORDER", "") or "") if _dash else ""
+        pct = done / n if n else 1.0
+        barw = W - 16
+        fill = int(round(pct * barw))
+        bar = (f"\x1b[38;5;42m{'█' * fill}{_R}\x1b[38;5;238m{'░' * (barw - fill)}{_R}"
+               f"  {done:>3}/{n:<3} {pct * 100:3.0f}%")
+        if st["finished"]:
+            title = f" Repos loaded · {took} "
+            foot = f"\x1b[38;5;42m✓{_R} done · the full log keeps rolling below"
+        else:
+            title = f" Loading repos · {took} "
+            cur = st["current"]
+            cur = cur if len(cur) <= W - 14 else cur[:W - 15] + "…"
+            foot = f"\x1b[38;5;250m→ setting up{_R} {_BOLD}{cur}{_R}"
+        body += ["", bar, foot]
+
+        def vis(t):
+            return len(_re.sub(r"\x1b\[[0-9;]*m", "", t))
+        lines = [f"{border}┌─{title}{'─' * max(0, W - len(title) - 1)}┐{_R}"]
+        for b in body:
+            b = b.replace(_R, _R + base)
+            lines.append(f"{border}│{_R}{base} {b}{' ' * max(0, W - 1 - vis(b))}{_R}{border}│{_R}")
+        lines.append(f"{border}└{'─' * W}┘{_R}")
+        return "".join(f"\x1b[{2 + i};{x0}H{base}{ln}{_R}" for i, ln in enumerate(lines))
 
     # -- logging bridge --------------------------------------------------------
     def handler(self) -> logging.Handler:
@@ -535,10 +610,15 @@ class LiveUI:
                 repos = self._current_repos()
                 logs  = list(self._buf)
                 cols, rows = shutil.get_terminal_size((80, 24))
-                self._out.write(_dash.frame(
+                out = _dash.frame(
                     stats, logs, None, self.push_log_path, self.logfile,
                     cols, rows, self.split_cols, self._view,
-                    repos, self._repos_view, self._focus))
+                    repos, self._repos_view, self._focus)
+                try:
+                    out += self._loading_card(cols, rows)
+                except Exception:
+                    pass          # the card is decoration; never block the frame
+                self._out.write(out)
                 self._out.flush()
             except (OSError, ValueError):
                 pass
@@ -1250,6 +1330,7 @@ _PIE_SLICES = (
     ("duplicate",  "Duplicate path",  "\x1b[38;5;214m", "▒"),
     ("incomplete", "Incomplete row",  "\x1b[38;5;75m", "▚"),
     ("commented",  "Commented out",   "\x1b[38;5;244m", "░"),
+    ("pending",    "Not loaded yet",  "\x1b[38;5;238m", "·"),
 )
 
 
@@ -1304,12 +1385,13 @@ def render_repo_pie(counts: dict, radius: int = 4) -> list[tuple[str, str]]:
 # _PIE_SLICES. The 256 numbers avoid the ones dashboard.py re-themes in logs.
 _DONUT_RGB = {"watching": (61, 220, 132), "failed": (255, 95, 109),
               "duplicate": (255, 169, 77), "incomplete": (77, 171, 247),
-              "commented": (134, 142, 150)}
+              "commented": (134, 142, 150), "pending": (52, 58, 66)}
 _DONUT_256 = {"watching": 42, "failed": 203, "duplicate": 215,
-              "incomplete": 75, "commented": 245}
+              "incomplete": 75, "commented": 245, "pending": 237}
 
 
-def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
+def render_repo_donut(counts: dict, radius: float = 11.0, label: tuple | None = None,
+                      header: str | None = None) -> list[str]:
     """A shaded donut chart drawn with half-block pixels, legend on the right.
 
     Each terminal cell holds two square pixels (▀ = top in fg, bottom in bg),
@@ -1391,13 +1473,15 @@ def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
     # label in the hole: "9/12" over "watching", only where the cells are empty
     w = counts.get("watching", 0)
     mid_row = size // 4
-    for text, ty, style in ((f"{w}/{total}", mid_row - 1, _BOLD), ("watching", mid_row, "\x1b[38;5;250m")):
+    lab_top, lab_bot = label or (f"{w}/{total}", "watching")
+    for text, ty, style in ((lab_top, mid_row - 1, _BOLD), (lab_bot, mid_row, "\x1b[38;5;250m")):
         x0 = (width - len(text)) // 2
         if 0 <= ty < len(rows) and all(rows[ty][x] == " " for x in range(x0, x0 + len(text))):
             for j, ch in enumerate(text):
                 rows[ty][x0 + j] = f"{style}{ch}{_R}"
 
-    legend = [f"{_BOLD}{w} of {total} repos watching{_R} ({w * 100 // total}%)", ""]
+    legend = [header if header is not None else
+              f"{_BOLD}{w} of {total} repos watching{_R} ({w * 100 // total}%)", ""]
     for k, lab, *_ in _PIE_SLICES:
         n = counts.get(k, 0)
         if n:
@@ -1530,8 +1614,17 @@ class AutoGitPusher:
         t0 = time.time()
         for st in ("watching", "failed", "duplicate"):
             counts[st] = 0
+        counts["pending"] = len(repos)
+        ui = self.live_ui
         for i, repo in enumerate(repos, 1):
+            if ui:
+                ui.loading_update(counts, i - 1, len(repos), repo["repo_name"])
             counts[self._add_repo(repo, f" ({i}/{len(repos)})")] += 1
+            counts["pending"] -= 1
+        if ui:
+            ui.loading_update(counts, len(repos), len(repos))
+            ui.loading_finished()
+        counts.pop("pending")
         log_repo_pie(counts, time.time() - t0)
 
         csv_handler = ConfigCSVHandler(self.csv_path, self.reload_config)
