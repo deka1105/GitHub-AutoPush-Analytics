@@ -121,10 +121,12 @@ class ColourFormatter(logging.Formatter):
         msg   = record.getMessage()
 
         # Pre-rendered colour art (the startup repo pie): console gets the
-        # coloured version, the log file keeps the plain message.
+        # coloured version with no timestamp prefix, so it fits the ~60-column
+        # split-screen log pane without wrapping. The log file keeps the plain
+        # message with its usual prefix.
         ansi = getattr(record, "ansi", None)
         if ansi is not None:
-            return f"{_DAY_SHADES[0]}{self.formatTime(record, LOG_DATE_FORMAT)}{_R}  {level_tag}  {ansi}{_R}"
+            return f"  {ansi}{_R}"
 
         # Separate [RepoName] from the rest
         m = _REPO_PAT.match(msg)
@@ -1246,7 +1248,7 @@ _PIE_SLICES = (
     ("watching",   "Watching",        "\x1b[38;5;42m",  "█"),
     ("failed",     "Setup failed",    "\x1b[38;5;203m", "▓"),
     ("duplicate",  "Duplicate path",  "\x1b[38;5;214m", "▒"),
-    ("incomplete", "Incomplete row",  "\x1b[38;5;221m", "▒"),
+    ("incomplete", "Incomplete row",  "\x1b[38;5;221m", "▚"),
     ("commented",  "Commented out",   "\x1b[38;5;244m", "░"),
 )
 
@@ -1358,6 +1360,7 @@ class AutoGitPusher:
         repo_name  = repo["repo_name"]
 
         if local_path in self._watched:
+            log.warning(f"[{repo_name}] Same local_path as an earlier row — skipped.{progress}")
             return "duplicate"
 
         log.info(f"[{repo_name}] Setting up repo…{progress}")
@@ -1407,7 +1410,8 @@ class AutoGitPusher:
             log.error("No valid entries in CSV. Exiting.")
             return
 
-        log.info(f"Loaded {len(repos)} repo(s) from {self.csv_path}")
+        rows = len(repos) + counts["commented"] + counts["incomplete"]
+        log.info(f"Loaded {len(repos)} repo(s) from {self.csv_path} ({rows} rows)")
         t0 = time.time()
         for st in ("watching", "failed", "duplicate"):
             counts[st] = 0
