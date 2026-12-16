@@ -1300,13 +1300,124 @@ def render_repo_pie(counts: dict, radius: int = 4) -> list[tuple[str, str]]:
     return [(p.rstrip(), a) for p, a in rows]
 
 
+# truecolour (shaded) and flat xterm-256 fallbacks per slice, same order as
+# _PIE_SLICES. The 256 numbers avoid the ones dashboard.py re-themes in logs.
+_DONUT_RGB = {"watching": (61, 220, 132), "failed": (255, 95, 109),
+              "duplicate": (255, 169, 77), "incomplete": (77, 171, 247),
+              "commented": (134, 142, 150)}
+_DONUT_256 = {"watching": 42, "failed": 203, "duplicate": 215,
+              "incomplete": 75, "commented": 245}
+
+
+def render_repo_donut(counts: dict, radius: float = 9.6) -> list[str]:
+    """A shaded donut chart drawn with half-block pixels, legend on the right.
+
+    Each terminal cell holds two square pixels (▀ = top in fg, bottom in bg),
+    each pixel is supersampled 4×4 for smooth edges, slices are separated by a
+    thin gap, and the watching count sits in the hole.
+    """
+    import math
+    truecolor = os.environ.get("COLORTERM", "").lower() in ("truecolor", "24bit")
+    slices = [(k, n) for k, *_ in _PIE_SLICES if (n := counts.get(k, 0))]
+    total = sum(n for _, n in slices) or 1
+    starts, acc = [], 0.0
+    for k, n in slices:
+        starts.append(acc); acc += n / total
+    hole, gap = radius * 0.55, 0.55                  # hole radius, gap half-width (px)
+    size = int(math.ceil(radius)) * 2
+    cx = cy = size / 2
+
+    def slice_at(x, y):
+        dx, dy = x - cx, y - cy
+        d = math.hypot(dx, dy)
+        if d > radius or d < hole:
+            return None
+        frac = (math.atan2(dx, -dy) / (2 * math.pi)) % 1.0
+        i = max(j for j, st in enumerate(starts) if st <= frac) if frac >= starts[0] else 0
+        if len(slices) > 1:                          # gap along each slice boundary
+            for b in (starts[i], starts[(i + 1) % len(slices)]):
+                a = b * 2 * math.pi
+                if abs(dx * math.cos(a) + dy * math.sin(a)) < gap and \
+                        dx * math.sin(a) - dy * math.cos(a) > 0:
+                    return None
+        return i
+
+    def pixel(px, py):
+        hits = {}
+        for sx in range(4):
+            for sy in range(4):
+                i = slice_at(px + (sx + .5) / 4, py + (sy + .5) / 4)
+                hits[i] = hits.get(i, 0) + 1
+        filled = 16 - hits.get(None, 0)
+        if filled < 7:
+            return None
+        if not truecolor:
+            i = max((k for k in hits if k is not None), key=hits.get)
+            return f"5;{_DONUT_256[slices[i][0]]}"
+        r = g = b = 0.0
+        for i, c in hits.items():
+            if i is not None:
+                cr, cg, cb = _DONUT_RGB[slices[i][0]]
+                r += cr * c; g += cg * c; b += cb * c
+        r, g, b = r / filled, g / filled, b / filled
+        # light from the upper left, plus a rounded rim (darker at both edges)
+        dx, dy = px + .5 - cx, py + .5 - cy
+        d = math.hypot(dx, dy)
+        mid, half = (radius + hole) / 2, (radius - hole) / 2
+        shade = (1 - 0.16 * (dx * 0.55 + dy * 0.83) / radius) * (1 - 0.22 * ((d - mid) / half) ** 2)
+        r, g, b = (max(0, min(255, int(v * shade))) for v in (r, g, b))
+        return f"2;{r};{g};{b}"
+
+    grid = [[pixel(x, y) for x in range(size)] for y in range(size)]
+    rows = []
+    for ty in range(size // 2):
+        cells = []
+        for x in range(size):
+            top, bot = grid[2 * ty][x], grid[2 * ty + 1][x]
+            if top and bot:
+                cells.append(f"\x1b[38;{top}m\x1b[48;{bot}m▀{_R}")
+            elif top:
+                cells.append(f"\x1b[38;{top}m▀{_R}")
+            elif bot:
+                cells.append(f"\x1b[38;{bot}m▄{_R}")
+            else:
+                cells.append(" ")
+        rows.append(cells)
+
+    # label in the hole: "9/12" over "watching", only where the cells are empty
+    w = counts.get("watching", 0)
+    mid_row = size // 4
+    for text, ty, style in ((f"{w}/{total}", mid_row - 1, _BOLD), ("watching", mid_row, "\x1b[38;5;250m")):
+        x0 = (size - len(text)) // 2
+        if 0 <= ty < len(rows) and all(rows[ty][x] == " " for x in range(x0, x0 + len(text))):
+            for j, ch in enumerate(text):
+                rows[ty][x0 + j] = f"{style}{ch}{_R}"
+
+    legend = [f"{_BOLD}{w} of {total} repos watching{_R} ({w * 100 // total}%)", ""]
+    for k, lab, *_ in _PIE_SLICES:
+        n = counts.get(k, 0)
+        if n:
+            sw = (f"\x1b[38;2;{';'.join(map(str, _DONUT_RGB[k]))}m" if truecolor
+                  else f"\x1b[38;5;{_DONUT_256[k]}m")
+            legend.append(f"{sw}██{_R} {lab:<15}{n:>4}  {n * 100 / total:4.0f}%")
+    top = max(0, (len(rows) - len(legend)) // 2)
+    out = ["".join(r) for r in rows]
+    for j, line in enumerate(legend):
+        if top + j < len(out):
+            out[top + j] += "   " + line
+    return out
+
+
 def log_repo_pie(counts: dict, secs: float):
-    """Log the startup repo summary, one record per line of the chart."""
+    """Log the startup repo summary: a shaded donut on the console and the
+    glyph pie in the log file, one record per line."""
+    from itertools import zip_longest
     total = sum(counts.get(k, 0) for k, *_ in _PIE_SLICES)
     log.info(f"Repo summary: {counts.get('watching', 0)}/{total} watching, "
              f"set up in {secs:.1f}s")
-    for plain, ansi in render_repo_pie(counts):
-        log.info(plain, extra={"ansi": ansi})
+    plain = [p for p, _ in render_repo_pie(counts)]
+    for p, a in zip_longest(plain, render_repo_donut(counts), fillvalue=""):
+        log.info(p, extra={"ansi": a})
 
 
 # ══════════════════════════════════════════════════════════════════════════════
