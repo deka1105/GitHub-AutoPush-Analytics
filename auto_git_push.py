@@ -1248,7 +1248,7 @@ _PIE_SLICES = (
     ("watching",   "Watching",        "\x1b[38;5;42m",  "█"),
     ("failed",     "Setup failed",    "\x1b[38;5;203m", "▓"),
     ("duplicate",  "Duplicate path",  "\x1b[38;5;214m", "▒"),
-    ("incomplete", "Incomplete row",  "\x1b[38;5;221m", "▚"),
+    ("incomplete", "Incomplete row",  "\x1b[38;5;75m", "▚"),
     ("commented",  "Commented out",   "\x1b[38;5;244m", "░"),
 )
 
