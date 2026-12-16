@@ -120,6 +120,12 @@ class ColourFormatter(logging.Formatter):
 
         msg   = record.getMessage()
 
+        # Pre-rendered colour art (the startup repo pie): console gets the
+        # coloured version, the log file keeps the plain message.
+        ansi = getattr(record, "ansi", None)
+        if ansi is not None:
+            return f"{_DAY_SHADES[0]}{self.formatTime(record, LOG_DATE_FORMAT)}{_R}  {level_tag}  {ansi}{_R}"
+
         # Separate [RepoName] from the rest
         m = _REPO_PAT.match(msg)
         if m:
@@ -1232,11 +1238,85 @@ class ConfigCSVHandler(FileSystemEventHandler):
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# Startup summary: pie of loaded vs total repos
+# ══════════════════════════════════════════════════════════════════════════════
+
+# (key, label, colour, fallback glyph) in clockwise order from 12 o'clock
+_PIE_SLICES = (
+    ("watching",   "Watching",        "\x1b[38;5;42m",  "█"),
+    ("failed",     "Setup failed",    "\x1b[38;5;203m", "▓"),
+    ("duplicate",  "Duplicate path",  "\x1b[38;5;214m", "▒"),
+    ("incomplete", "Incomplete row",  "\x1b[38;5;221m", "▒"),
+    ("commented",  "Commented out",   "\x1b[38;5;244m", "░"),
+)
+
+
+def render_repo_pie(counts: dict, radius: int = 4) -> list[tuple[str, str]]:
+    """Pie chart + legend as (plain, coloured) line pairs.
+
+    Cells are two characters wide so the circle looks round in a terminal.
+    The plain version uses a different glyph per slice, so it still reads in
+    the log file; the coloured one uses solid blocks.
+    """
+    import math
+    slices = [(k, lab, col, g, counts.get(k, 0)) for k, lab, col, g in _PIE_SLICES]
+    total = sum(n for *_, n in slices) or 1
+    bounds, acc = [], 0
+    for k, lab, col, g, n in slices:
+        acc += n
+        bounds.append(acc / total)
+
+    rows = []
+    for y in range(-radius, radius + 1):
+        plain, ansi = [], []
+        for x in range(-radius, radius + 1):
+            if x * x + y * y > radius * radius + radius * 0.6:
+                plain.append("  "); ansi.append("  ")
+                continue
+            # angle measured clockwise from 12 o'clock, as a fraction of a turn
+            frac = (math.atan2(x, -y) / (2 * math.pi)) % 1.0
+            i = next((j for j, b in enumerate(bounds) if frac < b), len(bounds) - 1)
+            while slices[i][4] == 0:                 # never land on an empty slice
+                i = (i + 1) % len(slices)
+            _, _, col, g, _ = slices[i]
+            plain.append(g * 2); ansi.append(f"{col}██{_R}")
+        rows.append(["".join(plain), "".join(ansi)])
+
+    # legend beside the pie, vertically centred
+    w = counts.get("watching", 0)
+    legend = [(f"{w} of {total} repos watching ({w * 100 // total}%)",
+               f"{_BOLD}{w} of {total} repos watching{_R} ({w * 100 // total}%)"), ("", "")]
+    for k, lab, col, g, n in slices:
+        if n:
+            legend.append((f"{g} {lab:<15}{n:>4}  {n * 100 / total:4.0f}%",
+                           f"{col}█{_R} {lab:<15}{n:>4}  {n * 100 / total:4.0f}%"))
+    top = max(0, (len(rows) - len(legend)) // 2)
+    for j, (lp, la) in enumerate(legend):
+        if top + j < len(rows):
+            rows[top + j][0] += "   " + lp
+            rows[top + j][1] += "   " + la
+    return [(p.rstrip(), a) for p, a in rows]
+
+
+def log_repo_pie(counts: dict, secs: float):
+    """Log the startup repo summary, one record per line of the chart."""
+    total = sum(counts.get(k, 0) for k, *_ in _PIE_SLICES)
+    log.info(f"Repo summary: {counts.get('watching', 0)}/{total} watching, "
+             f"set up in {secs:.1f}s")
+    for plain, ansi in render_repo_pie(counts):
+        log.info(plain, extra={"ansi": ansi})
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # CSV helpers
 # ══════════════════════════════════════════════════════════════════════════════
 
-def load_csv(csv_path: str) -> list[dict]:
+def load_csv(csv_path: str, counts: dict | None = None) -> list[dict]:
+    """Valid repo rows. Pass `counts` to get how many rows were commented out
+    ('commented') or missing a field ('incomplete')."""
     repos = []
+    if counts is not None:
+        counts.update(commented=0, incomplete=0)
     with open(csv_path, newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -1245,11 +1325,15 @@ def load_csv(csv_path: str) -> list[dict]:
             # without deleting its row — csv.DictReader has no comment syntax,
             # so without this the row becomes a repo at a literal '#...' path.
             if row.get("local_path", "").startswith("#"):
+                if counts is not None:
+                    counts["commented"] += 1
                 continue
             if row.get("local_path") and row.get("repo_url") and row.get("repo_name"):
                 repos.append(row)
-            else:
+            elif any(row.values()):
                 log.warning(f"Skipping incomplete CSV row: {row}")
+                if counts is not None:
+                    counts["incomplete"] += 1
     return repos
 
 
@@ -1267,19 +1351,20 @@ class AutoGitPusher:
         self.observer      = Observer()
         self._watched: dict = {}
 
-    def _add_repo(self, repo: dict):
+    def _add_repo(self, repo: dict, progress: str = "") -> str:
+        """Set up and watch one repo. Returns 'watching', 'failed' or 'duplicate'."""
         local_path = repo["local_path"]
         repo_url   = repo["repo_url"]
         repo_name  = repo["repo_name"]
 
         if local_path in self._watched:
-            return
+            return "duplicate"
 
-        log.info(f"[{repo_name}] Setting up repo…")
+        log.info(f"[{repo_name}] Setting up repo…{progress}")
         ok = ensure_repo(local_path, repo_url, repo_name)
         if not ok:
             log.warning(f"[{repo_name}] Skipping — setup failed.")
-            return
+            return "failed"
 
         startup_sync(local_path, repo_name, repo_url, self.push_log_path)
 
@@ -1288,6 +1373,7 @@ class AutoGitPusher:
         watch   = self.observer.schedule(handler, path=local_path, recursive=True)
         self._watched[local_path] = watch
         log.info(f"[{repo_name}] Watching: {local_path}")
+        return "watching"
 
     def reload_config(self):
         try:
@@ -1315,14 +1401,19 @@ class AutoGitPusher:
 
         init_push_log(self.push_log_path)
 
-        repos = load_csv(self.csv_path)
+        counts = {}
+        repos = load_csv(self.csv_path, counts)
         if not repos:
             log.error("No valid entries in CSV. Exiting.")
             return
 
         log.info(f"Loaded {len(repos)} repo(s) from {self.csv_path}")
-        for repo in repos:
-            self._add_repo(repo)
+        t0 = time.time()
+        for st in ("watching", "failed", "duplicate"):
+            counts[st] = 0
+        for i, repo in enumerate(repos, 1):
+            counts[self._add_repo(repo, f" ({i}/{len(repos)})")] += 1
+        log_repo_pie(counts, time.time() - t0)
 
         csv_handler = ConfigCSVHandler(self.csv_path, self.reload_config)
         self.observer.schedule(
@@ -1350,10 +1441,10 @@ class AutoGitPusher:
                     next_stat = time.time() + STAT_INTERVAL
                     log_weekly_commits(self.push_log_path)
         except KeyboardInterrupt:
-            log.info("Stopping… (Ctrl+C again to force quit)")
             # Stopping FSEvents can take a few seconds. A second Ctrl+C used to
             # land inside observer.stop() and dump a traceback; now it restores
-            # the terminal and exits at once.
+            # the terminal and exits at once. Installed first, before logging,
+            # so even a double-tap can't slip in ahead of it.
             def _force_quit(*_):
                 if self.live_ui:
                     try:
@@ -1363,6 +1454,7 @@ class AutoGitPusher:
                 sys.stderr.write("\nForce quit.\n")
                 os._exit(130)
             signal.signal(signal.SIGINT, _force_quit)
+            log.info("Stopping… (Ctrl+C again to force quit)")
             self.observer.stop()
 
         self.observer.join(timeout=10)
@@ -1450,4 +1542,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        # Ctrl+C before the watch loop starts (or a stray one during cleanup):
+        # exit quietly instead of printing a traceback.
+        sys.stderr.write("\nStopped.\n")
+        sys.exit(130)
