@@ -1309,7 +1309,7 @@ _DONUT_256 = {"watching": 42, "failed": 203, "duplicate": 215,
               "incomplete": 75, "commented": 245}
 
 
-def render_repo_donut(counts: dict, radius: float = 9.6) -> list[str]:
+def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
     """A shaded donut chart drawn with half-block pixels, legend on the right.
 
     Each terminal cell holds two square pixels (▀ = top in fg, bottom in bg),
@@ -1323,7 +1323,7 @@ def render_repo_donut(counts: dict, radius: float = 9.6) -> list[str]:
     starts, acc = [], 0.0
     for k, n in slices:
         starts.append(acc); acc += n / total
-    hole, gap = radius * 0.55, 0.55                  # hole radius, gap half-width (px)
+    hole, gap = radius * 0.56, 0.8                  # hole radius, gap half-width (px)
     size = int(math.ceil(radius)) * 2
     cx = cy = size / 2
 
@@ -1349,7 +1349,7 @@ def render_repo_donut(counts: dict, radius: float = 9.6) -> list[str]:
                 i = slice_at(px + (sx + .5) / 4, py + (sy + .5) / 4)
                 hits[i] = hits.get(i, 0) + 1
         filled = 16 - hits.get(None, 0)
-        if filled < 7:
+        if filled < 9:
             return None
         if not truecolor:
             i = max((k for k in hits if k is not None), key=hits.get)
