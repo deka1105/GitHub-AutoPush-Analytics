@@ -1322,13 +1322,14 @@ def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
     total = sum(n for _, n in slices) or 1
     # every non-empty slice gets at least a visible sliver; the legend keeps
     # the true numbers
-    shares = [max(n / total, 0.05) if len(slices) > 1 else 1.0 for _, n in slices]
+    shares = [max(n / total, 0.06) if len(slices) > 1 else 1.0 for _, n in slices]
     starts, acc = [], 0.0
     for sh in shares:
         starts.append(acc); acc += sh / sum(shares)
     hole, gap = radius * 0.56, 0.6                  # hole radius, gap half-width (px)
-    size = int(math.ceil(radius)) * 2
-    cx = cy = size / 2
+    size = int(math.ceil(radius)) * 2                 # pixel rows (even: 2 per cell)
+    width = size + 1                                  # odd, so 12 o'clock is one column
+    cx, cy = width / 2, size / 2
 
     def slice_at(x, y):
         dx, dy = x - cx, y - cy
@@ -1371,11 +1372,11 @@ def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
         r, g, b = (max(0, min(255, int(v * shade))) for v in (r, g, b))
         return f"2;{r};{g};{b}"
 
-    grid = [[pixel(x, y) for x in range(size)] for y in range(size)]
+    grid = [[pixel(x, y) for x in range(width)] for y in range(size)]
     rows = []
     for ty in range(size // 2):
         cells = []
-        for x in range(size):
+        for x in range(width):
             top, bot = grid[2 * ty][x], grid[2 * ty + 1][x]
             if top and bot:
                 cells.append(f"\x1b[38;{top}m\x1b[48;{bot}m▀{_R}")
@@ -1391,7 +1392,7 @@ def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
     w = counts.get("watching", 0)
     mid_row = size // 4
     for text, ty, style in ((f"{w}/{total}", mid_row - 1, _BOLD), ("watching", mid_row, "\x1b[38;5;250m")):
-        x0 = (size - len(text)) // 2
+        x0 = (width - len(text)) // 2
         if 0 <= ty < len(rows) and all(rows[ty][x] == " " for x in range(x0, x0 + len(text))):
             for j, ch in enumerate(text):
                 rows[ty][x0 + j] = f"{style}{ch}{_R}"
