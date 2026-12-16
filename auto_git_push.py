@@ -32,6 +32,7 @@ import threading
 import subprocess
 import shutil
 import select
+import signal
 try:
     import termios
     import tty
@@ -1349,10 +1350,22 @@ class AutoGitPusher:
                     next_stat = time.time() + STAT_INTERVAL
                     log_weekly_commits(self.push_log_path)
         except KeyboardInterrupt:
-            log.info("Stopping…")
+            log.info("Stopping… (Ctrl+C again to force quit)")
+            # Stopping FSEvents can take a few seconds. A second Ctrl+C used to
+            # land inside observer.stop() and dump a traceback; now it restores
+            # the terminal and exits at once.
+            def _force_quit(*_):
+                if self.live_ui:
+                    try:
+                        self.live_ui.stop()
+                    except Exception:
+                        pass
+                sys.stderr.write("\nForce quit.\n")
+                os._exit(130)
+            signal.signal(signal.SIGINT, _force_quit)
             self.observer.stop()
 
-        self.observer.join()
+        self.observer.join(timeout=10)
         log.info("Done.")
 
 
