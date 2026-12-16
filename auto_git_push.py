@@ -1320,10 +1320,13 @@ def render_repo_donut(counts: dict, radius: float = 11.0) -> list[str]:
     truecolor = os.environ.get("COLORTERM", "").lower() in ("truecolor", "24bit")
     slices = [(k, n) for k, *_ in _PIE_SLICES if (n := counts.get(k, 0))]
     total = sum(n for _, n in slices) or 1
+    # every non-empty slice gets at least a visible sliver; the legend keeps
+    # the true numbers
+    shares = [max(n / total, 0.05) if len(slices) > 1 else 1.0 for _, n in slices]
     starts, acc = [], 0.0
-    for k, n in slices:
-        starts.append(acc); acc += n / total
-    hole, gap = radius * 0.56, 0.8                  # hole radius, gap half-width (px)
+    for sh in shares:
+        starts.append(acc); acc += sh / sum(shares)
+    hole, gap = radius * 0.56, 0.6                  # hole radius, gap half-width (px)
     size = int(math.ceil(radius)) * 2
     cx = cy = size / 2
 
