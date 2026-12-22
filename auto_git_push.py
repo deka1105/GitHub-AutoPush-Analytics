@@ -1290,6 +1290,61 @@ class RepoEventHandler(FileSystemEventHandler):
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+# Shared watch roots — one FSEvents stream per parent folder, not per repo
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# macOS gives a process only ~460 FSEvents streams, and each stream also holds
+# ~8 open handles on its parent folders (/, /System, /Users, ~ …). One stream
+# per repo meant that past ~460 repos the extra ones were silently never
+# watched ("Unhandled exception in FSEventsEmitter: Cannot start fsevents
+# stream") and the process ran out of file handles ("Too many open files" on
+# CSV reload). Repos are now grouped under a shared root two levels below
+# home (e.g. ~/ClaudeCode/day29) and a router hands each event to its repo.
+
+def watch_root(local_path: str) -> str:
+    """The folder whose stream covers this repo: ~/<a>/<b> for deeper repos,
+    otherwise the repo itself (never the home folder or anything above it)."""
+    rp = os.path.realpath(local_path)
+    home = os.path.realpath(os.path.expanduser("~"))
+    if rp.startswith(home + os.sep):
+        parts = os.path.relpath(rp, home).split(os.sep)
+        if len(parts) > 2:
+            return os.path.join(home, *parts[:2])
+    return rp
+
+
+class RepoRouter(FileSystemEventHandler):
+    """Receives every event under one watch root and forwards it to the repo
+    whose folder contains it (deepest match wins, so nested repos behave as
+    they did with one watch each)."""
+    def __init__(self):
+        super().__init__()
+        self._repos: list = []        # (real path, handler), longest path first
+
+    def add(self, local_path: str, handler: FileSystemEventHandler):
+        rp = os.path.realpath(local_path)
+        # swap in a new list so the observer thread never sees it half-built
+        self._repos = sorted(self._repos + [(rp, handler)], key=lambda t: -len(t[0]))
+
+    def __len__(self):
+        return len(self._repos)
+
+    def _owner(self, path):
+        path = os.fsdecode(path)
+        for rp, h in self._repos:
+            if path == rp or path.startswith(rp + os.sep):
+                return h
+        return None
+
+    def dispatch(self, event):
+        h = self._owner(event.src_path)
+        if h is None and getattr(event, "dest_path", ""):
+            h = self._owner(event.dest_path)          # moved into a repo
+        if h is not None:
+            h.dispatch(event)
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 # CSV config watcher — hot-reload when config file changes
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -1550,7 +1605,8 @@ class AutoGitPusher:
         self.watcher_log_path = watcher_log_path
         self.live_ui       = live_ui
         self.observer      = Observer()
-        self._watched: dict = {}
+        self._watched: dict = {}      # local_path -> watch root
+        self._routers: dict = {}      # watch root -> RepoRouter
 
     def _add_repo(self, repo: dict, progress: str = "") -> str:
         """Set up and watch one repo. Returns 'watching', 'failed' or 'duplicate'."""
@@ -1572,8 +1628,18 @@ class AutoGitPusher:
 
         handler = RepoEventHandler(local_path, repo_name, repo_url, self.push_log_path,
                                    self.watcher_log_path)
-        watch   = self.observer.schedule(handler, path=local_path, recursive=True)
-        self._watched[local_path] = watch
+        root = watch_root(local_path)
+        router = self._routers.get(root)
+        if router is None:
+            router = RepoRouter()
+            try:
+                self.observer.schedule(router, path=root, recursive=True)
+            except Exception as exc:
+                log.error(f"[{repo_name}] Could not watch {root}: {exc}")
+                return "failed"
+            self._routers[root] = router
+        router.add(local_path, handler)
+        self._watched[local_path] = root
         log.info(f"[{repo_name}] Watching: {local_path}")
         return "watching"
 
@@ -1635,6 +1701,14 @@ class AutoGitPusher:
         )
 
         self.observer.start()
+        log.info(f"Watching {len(self._watched)} repos through "
+                 f"{len(self._routers)} folder stream(s)")
+        time.sleep(1)                       # let the emitters start their streams
+        dead = [e.watch.path for e in list(self.observer.emitters) if not e.is_alive()]
+        if dead:
+            log.error(f"{len(dead)} watch stream(s) failed to start; repos under "
+                      f"these folders are NOT being watched: {', '.join(dead[:5])}"
+                      f"{' …' if len(dead) > 5 else ''}")
         log.info("Auto Git Pusher v4 running. Press Ctrl+C to stop.\n")
         log.info(f"Detailed logs → {logging.getLogger().handlers[1].baseFilename}")
         log_weekly_commits(self.push_log_path)
@@ -1695,6 +1769,12 @@ def main():
                              "C toggles panel colors), or classic auto/dark/light "
                              "(default: the last one picked, else 6)")
     args = parser.parse_args()
+
+    # A typo here silently starts a brand-new, empty push log (and the
+    # dashboard then shows only the handful of pushes in it). That happened
+    # with "--log push_log.csvclear", so refuse anything that isn't a .csv.
+    if not args.log.endswith(".csv"):
+        parser.error(f"--log must be a .csv file, got {args.log!r}")
 
     if _dash is not None:
         _dash.apply_theme(args.theme or _dash.saved_theme())
