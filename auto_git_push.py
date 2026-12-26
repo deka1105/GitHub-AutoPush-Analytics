@@ -212,9 +212,33 @@ def flatten_msg(text: str) -> str:
     return "\\n".join(line.rstrip() for line in text.splitlines())
 
 
+def _repair_push_log_header(log_path: str):
+    """Put the header row back if it is missing.
+
+    Every reader uses csv.DictReader, which takes the first line as the column
+    names. Without a header it silently counts zero pushes.
+    """
+    with open(log_path, encoding="utf-8", newline="") as f:
+        if f.readline().startswith(PUSH_LOG_HEADERS[0] + ","):
+            return
+        f.seek(0)
+        # Write a full copy, then swap it in, so a crash can't truncate the log.
+        tmp = log_path + ".tmp"
+        with open(tmp, "w", encoding="utf-8", newline="") as out:
+            out.write(",".join(PUSH_LOG_HEADERS) + "\n")
+            shutil.copyfileobj(f, out)
+            out.flush()
+            os.fsync(out.fileno())
+    shutil.copymode(log_path, tmp)
+    os.replace(tmp, log_path)
+    log.warning(f"Push log had no header row; restored it: {log_path}")
+
+
 def init_push_log(log_path: str):
-    """Create push_log.csv with headers if it does not exist."""
-    if not os.path.exists(log_path):
+    """Create push_log.csv with headers if it does not exist, or restore them."""
+    if os.path.exists(log_path):
+        _repair_push_log_header(log_path)
+    else:
         with open(log_path, "w", newline="") as f:
             # lineterminator="\n": csv defaults to \r\n, which git then silently
             # normalises to LF on commit. Writing LF directly keeps the working
