@@ -3183,3 +3183,36 @@
 2026-12-26 04:04:38 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
 2026-12-26 04:04:38 [DEBUG   ]   stdout: a946619fee2113e15b22e319457d6a19dbb74d44
 2026-12-26 04:04:38 [DEBUG   ]   $ git stash --include-untracked  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-26 04:20:24 [WARNING ] Running as root (sudo) — git can't see your keychain credentials and will fail auth. Run WITHOUT sudo: python auto_git_push.py ...
+2026-12-26 04:20:24 [INFO    ] ============================================================
+2026-12-26 04:20:24 [INFO    ] Auto Git Pusher v4 starting
+2026-12-26 04:20:24 [INFO    ]   Config CSV : reposlinux_config.csv
+2026-12-26 04:20:24 [INFO    ]   Push log   : push_log_linux.csv
+2026-12-26 04:20:24 [INFO    ]   Watcher log: watcher_linux.log
+2026-12-26 04:20:24 [INFO    ] ============================================================
+2026-12-26 04:20:24 [WARNING ] Push log had no header row; restored it: push_log_linux.csv
+2026-12-26 04:20:24 [INFO    ] Loaded 2 repo(s) from reposlinux_config.csv (2 rows)
+2026-12-26 04:20:24 [INFO    ] [n8n_IG_workflow] Setting up repo… (1/2)
+2026-12-26 04:20:24 [DEBUG   ]   $ git remote get-url origin  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-26 04:20:24 [DEBUG   ]   stdout: https://github.com/deka1105/n8n_IG_workflow
+2026-12-26 04:20:24 [INFO    ] [n8n_IG_workflow] Repo ready at /home/zeus/n8n_IG_workflow
+2026-12-26 04:20:24 [INFO    ] [n8n_IG_workflow] Startup sync — checking for offline changes…
+2026-12-26 04:20:24 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-26 04:20:24 [DEBUG   ]   stdout: 031f30a88acd9d54c76a28b1b5a91e383d9f18b7
+2026-12-26 04:20:24 [DEBUG   ]   $ git stash --include-untracked  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-26 04:20:24 [DEBUG   ]   stdout: No local changes to save
+2026-12-26 04:20:24 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-26 04:20:25 [DEBUG   ]   stdout: Already up to date.
+2026-12-26 04:20:25 [DEBUG   ]   stderr: From https://github.com/deka1105/n8n_IG_workflow
+ * branch            HEAD       -> FETCH_HEAD
+2026-12-26 04:20:25 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-26 04:20:25 [INFO    ] [n8n_IG_workflow] Startup sync: nothing to push — already up to date.
+2026-12-26 04:20:25 [INFO    ] [n8n_IG_workflow] Watching: /home/zeus/n8n_IG_workflow
+2026-12-26 04:20:25 [INFO    ] [GitHub-AutoPush-Analytics] Setting up repo… (2/2)
+2026-12-26 04:20:25 [DEBUG   ]   $ git remote get-url origin  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-26 04:20:25 [DEBUG   ]   stdout: https://github.com/deka1105/GitHub-AutoPush-Analytics.git
+2026-12-26 04:20:25 [INFO    ] [GitHub-AutoPush-Analytics] Repo ready at /home/zeus/claudeCode/GitHub-AutoPush-Analytics
+2026-12-26 04:20:25 [INFO    ] [GitHub-AutoPush-Analytics] Startup sync — checking for offline changes…
+2026-12-26 04:20:25 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-26 04:20:25 [DEBUG   ]   stdout: 092a676950aecead276edf45dde4cdb54a1a4461
+2026-12-26 04:20:25 [DEBUG   ]   $ git stash --include-untracked  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
