@@ -183,6 +183,10 @@ def setup_logging(logfile: str = "watcher.log", console=None) -> logging.Logger:
     fh.setFormatter(logging.Formatter(LOG_FILE_FORMAT, datefmt=LOG_FILE_DATE))
     root.addHandler(fh)
 
+    # watchdog logs every raw file event at DEBUG. The log file lives in a
+    # watched folder, so each line written would trigger the next one, forever.
+    logging.getLogger("watchdog").setLevel(logging.INFO)
+
     return logging.getLogger(__name__)
 
 
