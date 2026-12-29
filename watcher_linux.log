@@ -3248,3 +3248,97 @@
 2026-12-28 17:15:45 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
 2026-12-28 17:15:45 [DEBUG   ]   stdout: f1b754db0cb0b9b008cf33392039bd396a69d5f4
 2026-12-28 17:15:45 [DEBUG   ]   $ git stash --include-untracked  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:45 [DEBUG   ]   stdout: Saved working directory and index state WIP on main: f1b754db0 startup-sync: push_log_linux.csv, watcher_linux.log [2026-12-26 04:20:25]
+2026-12-28 17:15:45 [DEBUG   ] [GitHub-AutoPush-Analytics] Startup: stashed working tree before pull
+2026-12-28 17:15:45 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   stdout: Updating f1b754db0..ff0519066
+Fast-forward
+ push_log.csv      |  2274 +++
+ repos_config.csv  |   173 +
+ watcher_mac.log   | 13589 ++++-----------
+ watcher_mac.log.1 | 48516 ++++++++++++++++++++++++++--------------------------
+ watcher_mac.log.2 | 31189 ++++++++-------------------------
+ watcher_mac.log.3 | 42215 +++++++++++++++++++++++++--------------------
+ 6 files changed, 60815 insertions(+), 7
+2026-12-28 17:15:53 [DEBUG   ]   stderr: From https://github.com/deka1105/GitHub-AutoPush-Analytics
+ * branch                HEAD       -> FETCH_HEAD
+2026-12-28 17:15:53 [DEBUG   ]   $ git stash pop  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   stdout: On branch main
+Your branch is ahead of 'origin/main' by 168 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   push_log_linux.csv
+	modified:   watcher_linux.log
+
+no changes added to commit (use "git add" and/or "git
+2026-12-28 17:15:53 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   stdout: M push_log_linux.csv  M watcher_linux.log 
+2026-12-28 17:15:53 [INFO    ] [GitHub-AutoPush-Analytics] Startup sync: 2 offline change(s) → ['push_log_linux.csv', 'watcher_linux.log']
+2026-12-28 17:15:53 [DEBUG   ]   $ git add -A  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   $ git diff --cached --name-only  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   stdout: push_log_linux.csv
+watcher_linux.log
+2026-12-28 17:15:53 [DEBUG   ]   $ git commit -m startup-sync: push_log_linux.csv, watcher_linux.log [2026-12-28 17:15:53]  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:53 [DEBUG   ]   stdout: [main 89eb540ea] startup-sync: push_log_linux.csv, watcher_linux.log [2026-12-28 17:15:53]
+ 2 files changed, 36 insertions(+)
+2026-12-28 17:15:53 [DEBUG   ]   $ git push --set-upstream origin HEAD  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 17:15:55 [DEBUG   ]   stdout: branch 'main' set up to track 'origin/main'.
+2026-12-28 17:15:55 [DEBUG   ]   stderr: To https://github.com/deka1105/GitHub-AutoPush-Analytics.git
+   ff0519066..89eb540ea  HEAD -> main
+2026-12-28 17:15:55 [INFO    ] [GitHub-AutoPush-Analytics] Startup sync: pushed 2 change(s) ✓
+2026-12-28 17:15:55 [DEBUG   ] Push log written: status=success file=push_log_linux.csv, watcher_linux.log
+2026-12-28 17:15:55 [INFO    ] [GitHub-AutoPush-Analytics] Watching: /home/zeus/claudeCode/GitHub-AutoPush-Analytics
+2026-12-28 17:15:55 [INFO    ] Repo summary: 2/2 watching, set up in 11.4s
+2026-12-28 17:15:55 [INFO    ]       ██████
+2026-12-28 17:15:55 [INFO    ]   ██████████████
+2026-12-28 17:15:55 [INFO    ]   ██████████████
+2026-12-28 17:15:55 [INFO    ] ██████████████████   2 of 2 repos watching (100%)
+2026-12-28 17:15:55 [INFO    ] ██████████████████
+2026-12-28 17:15:55 [INFO    ] ██████████████████   █ Watching          2   100%
+2026-12-28 17:15:55 [INFO    ]   ██████████████
+2026-12-28 17:15:55 [INFO    ]   ██████████████
+2026-12-28 17:15:55 [INFO    ]       ██████
+2026-12-28 17:15:55 [INFO    ] 
+2026-12-28 17:15:55 [INFO    ] 
+2026-12-28 17:15:55 [INFO    ] Watching 2 repos through 2 folder stream(s)
+2026-12-28 17:15:56 [INFO    ] Auto Git Pusher v4 running. Press Ctrl+C to stop.
+
+2026-12-28 17:15:56 [INFO    ] Detailed logs → /home/zeus/claudeCode/GitHub-AutoPush-Analytics/watcher_linux.log
+2026-12-28 17:15:56 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 18:15:57 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 19:15:58 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 20:15:59 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 21:16:00 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 22:16:01 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 23:16:02 [INFO    ] 📊 Commits pushed in past 7 days: 13
+2026-12-28 23:21:09 [WARNING ] Running as root (sudo) — git can't see your keychain credentials and will fail auth. Run WITHOUT sudo: python auto_git_push.py ...
+2026-12-28 23:21:09 [INFO    ] ============================================================
+2026-12-28 23:21:09 [INFO    ] Auto Git Pusher v4 starting
+2026-12-28 23:21:09 [INFO    ]   Config CSV : reposlinux_config.csv
+2026-12-28 23:21:09 [INFO    ]   Push log   : push_log_linux.csv
+2026-12-28 23:21:09 [INFO    ]   Watcher log: watcher_linux.log
+2026-12-28 23:21:09 [INFO    ] ============================================================
+2026-12-28 23:21:09 [INFO    ] Loaded 2 repo(s) from reposlinux_config.csv (2 rows)
+2026-12-28 23:21:09 [INFO    ] [n8n_IG_workflow] Setting up repo… (1/2)
+2026-12-28 23:21:09 [DEBUG   ]   $ git remote get-url origin  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-28 23:21:09 [DEBUG   ]   stdout: https://github.com/deka1105/n8n_IG_workflow
+2026-12-28 23:21:09 [INFO    ] [n8n_IG_workflow] Repo ready at /home/zeus/n8n_IG_workflow
+2026-12-28 23:21:09 [INFO    ] [n8n_IG_workflow] Startup sync — checking for offline changes…
+2026-12-28 23:21:09 [DEBUG   ]   $ git rev-parse --verify HEAD  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-28 23:21:09 [DEBUG   ]   stdout: bf47d722117a8d1f03ab9c0d605398ece28fc891
+2026-12-28 23:21:09 [DEBUG   ]   $ git stash --include-untracked  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-28 23:21:09 [DEBUG   ]   stdout: No local changes to save
+2026-12-28 23:21:09 [DEBUG   ]   $ git -c diff.ignoreSubmodules=all pull --rebase --autostash origin HEAD  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-28 23:21:10 [DEBUG   ]   stdout: Current branch master is up to date.
+2026-12-28 23:21:10 [DEBUG   ]   stderr: From https://github.com/deka1105/n8n_IG_workflow
+ * branch            HEAD       -> FETCH_HEAD
+2026-12-28 23:21:10 [DEBUG   ]   $ git -c core.quotepath=false status --porcelain -z  [cwd=/home/zeus/n8n_IG_workflow]
+2026-12-28 23:21:10 [INFO    ] [n8n_IG_workflow] Startup sync: nothing to push — already up to date.
+2026-12-28 23:21:10 [INFO    ] [n8n_IG_workflow] Watching: /home/zeus/n8n_IG_workflow
+2026-12-28 23:21:10 [INFO    ] [GitHub-AutoPush-Analytics] Setting up repo… (2/2)
+2026-12-28 23:21:10 [DEBUG   ]   $ git remote get-url origin  [cwd=/home/zeus/claudeCode/GitHub-AutoPush-Analytics]
+2026-12-28 23:21:10 [DEBUG   ]   stdout: https://github.com/deka1105/GitHub-AutoPush-Analytics.git
+2026-12-28 23:21:10 [INFO    ] [GitHub-AutoPush-Analytics] Repo ready at /home/zeus/claudeCode/GitHub-AutoPush-Analytics

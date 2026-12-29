@@ -39,6 +39,8 @@ try:
 except ImportError:                 # non-POSIX — scrolling keys simply unavailable
     termios = tty = None
 from collections import deque
+from contextlib import contextmanager
+from functools import wraps
 from pathlib import Path
 from datetime import datetime, timedelta
 from watchdog.observers import Observer
@@ -155,6 +157,76 @@ class ColourFormatter(logging.Formatter):
         return f"{time_part}  {level_tag}  {body_part}"
 
 
+class GitSafeFileHandler(logging.handlers.RotatingFileHandler):
+    """Rotating log file that keeps working when git replaces it.
+
+    The log is tracked in a repo this script pushes. `git stash` and
+    `pull --autostash` swap the file for a new one, and a plain handler goes on
+    writing to the old, deleted copy. So the file is reopened whenever it has
+    been replaced.
+
+    Lines are also held in memory while that repo is being pushed. Writing to
+    the file between `git stash` and `git stash pop` makes the pop refuse, which
+    would leave the user's own changes stuck in the stash.
+    """
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._holds = 0
+        self._held: list = []
+
+    def emit(self, record):
+        if self._holds:
+            self._held.append(record)
+            return
+        try:
+            self._reopen_if_replaced()
+        except OSError:
+            self.handleError(record)
+        super().emit(record)
+
+    def _reopen_if_replaced(self):
+        if self.stream is None:
+            return
+        try:
+            if os.path.samestat(os.stat(self.baseFilename),
+                                os.fstat(self.stream.fileno())):
+                return
+        except FileNotFoundError:
+            pass
+        self.stream.close()
+        self.stream = self._open()
+
+    def is_inside(self, folder: str) -> bool:
+        return os.path.realpath(self.baseFilename).startswith(
+            os.path.realpath(folder) + os.sep)
+
+    @contextmanager
+    def hold(self):
+        with self.lock:
+            self._holds += 1
+        try:
+            yield
+        finally:
+            with self.lock:
+                self._holds -= 1
+                if not self._holds:
+                    held, self._held = self._held, []
+                    for record in held:
+                        self.emit(record)
+
+
+def hold_log_file(git_job):
+    """Hold the log file's lines while git_job works on the repo it lives in."""
+    @wraps(git_job)
+    def wrapper(local_path, *args, **kwargs):
+        for h in logging.getLogger().handlers:
+            if isinstance(h, GitSafeFileHandler) and h.is_inside(local_path):
+                with h.hold():
+                    return git_job(local_path, *args, **kwargs)
+        return git_job(local_path, *args, **kwargs)
+    return wrapper
+
+
 def setup_logging(logfile: str = "watcher.log", console=None) -> logging.Logger:
     """
     Configure root logger:
@@ -176,7 +248,7 @@ def setup_logging(logfile: str = "watcher.log", console=None) -> logging.Logger:
     root.addHandler(ch)
 
     # Rotating file — plain text, full timestamps
-    fh = logging.handlers.RotatingFileHandler(
+    fh = GitSafeFileHandler(
         logfile, maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8"
     )
     fh.setLevel(logging.DEBUG)
@@ -947,6 +1019,7 @@ def ensure_repo(local_path: str, repo_url: str, repo_name: str) -> bool:
 # Startup sync — push offline changes on watcher start
 # ══════════════════════════════════════════════════════════════════════════════
 
+@hold_log_file
 def startup_sync(local_path: str, repo_name: str, repo_url: str, push_log_path: str):
     """
     Called once per repo when the watcher starts.
@@ -1123,6 +1196,7 @@ def build_commit_message(local_path: str, ts: str) -> str:
 # Main push function
 # ══════════════════════════════════════════════════════════════════════════════
 
+@hold_log_file
 def git_add_commit_push(
     local_path: str,
     repo_name: str,
